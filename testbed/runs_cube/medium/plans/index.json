@@ -1,0 +1,51 @@
+{
+  "lab": "agcm-lab-medium",
+  "scan": "scan",
+  "scenario": {
+    "lab": "agcm-lab-medium",
+    "catalog": "kev",
+    "scan": "scan",
+    "n_hosts": 11,
+    "n_vulns": 7
+  },
+  "levels": [
+    0.05,
+    0.1,
+    0.2
+  ],
+  "evals": 2000,
+  "n_clones": 1,
+  "none": {
+    "sim_compromise": 2.5184900000000003,
+    "sim_se": 0.003796434115061133
+  },
+  "targets": {
+    "file_server-0": 0.3,
+    "app_server-0": 0.4,
+    "database-0": 1.0,
+    "management_server-0": 1.0
+  },
+  "plans": [
+    {
+      "method": "ais",
+      "budget_frac": 0.05,
+      "plan": "testbed/runs_cube/medium/plans/ais/0.05.json",
+      "sim_compromise": 1.2743699999999998,
+      "sim_se": 0.0067492970233943616
+    },
+    {
+      "method": "ais",
+      "budget_frac": 0.1,
+      "plan": "testbed/runs_cube/medium/plans/ais/0.10.json",
+      "sim_compromise": 0.5598799999999999,
+      "sim_se": 0.006777627797393422
+    },
+    {
+      "method": "ais",
+      "budget_frac": 0.2,
+      "plan": "testbed/runs_cube/medium/plans/ais/0.20.json",
+      "sim_compromise": 0.13843,
+      "sim_se": 0.0037246225996736904
+    }
+  ]
+}

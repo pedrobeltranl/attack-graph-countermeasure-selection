@@ -1,0 +1,128 @@
+{
+  "lab": "agcm-lab-large",
+  "method": "ais",
+  "budget_frac": 0.2,
+  "cost": 14.0421,
+  "x": [
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    1,
+    0,
+    1,
+    1,
+    0,
+    0,
+    0,
+    1,
+    1,
+    0,
+    0,
+    0,
+    1
+  ],
+  "controls": [
+    {
+      "id": "D3-NTF*@data",
+      "label": "Network Segmentation @ data",
+      "tactic": "Isolate",
+      "cost": 2.121320343559643,
+      "action": {
+        "kind": "segment",
+        "zone": "data"
+      }
+    },
+    {
+      "id": "D3-NTF*@mgmt",
+      "label": "Network Segmentation @ mgmt",
+      "tactic": "Isolate",
+      "cost": 2.121320343559643,
+      "action": {
+        "kind": "segment",
+        "zone": "mgmt"
+      }
+    },
+    {
+      "id": "D3-NTF*@servers",
+      "label": "Network Segmentation @ servers",
+      "tactic": "Isolate",
+      "cost": 3.3541019662496847,
+      "action": {
+        "kind": "segment",
+        "zone": "servers"
+      }
+    },
+    {
+      "id": "D3-NTF|Isolate@mgmt",
+      "label": "Isolate: Network Traffic Filtering @ mgmt",
+      "tactic": "Isolate",
+      "cost": 1.4142135623730951,
+      "action": {
+        "kind": "filter",
+        "zone": "mgmt",
+        "profile": "D3-NTF|Isolate",
+        "d3fend": [
+          "D3-NTF"
+        ]
+      }
+    },
+    {
+      "id": "D3-NTF|Isolate@servers",
+      "label": "Isolate: Network Traffic Filtering @ servers",
+      "tactic": "Isolate",
+      "cost": 2.23606797749979,
+      "action": {
+        "kind": "filter",
+        "zone": "servers",
+        "profile": "D3-NTF|Isolate",
+        "d3fend": [
+          "D3-NTF"
+        ]
+      }
+    },
+    {
+      "id": "D3-PSEP|Harden@servers",
+      "label": "Harden: Process Segment Execution Prevention @ servers",
+      "tactic": "Harden",
+      "cost": 2.7950849718747373,
+      "action": {
+        "kind": "harden",
+        "zone": "servers",
+        "profile": "D3-PSEP|Harden",
+        "d3fend": [
+          "D3-PSEP",
+          "D3-SAOR",
+          "D3-SFCV"
+        ]
+      }
+    }
+  ],
+  "segmented_zones": [
+    "data",
+    "mgmt",
+    "servers"
+  ],
+  "firewall": "flush ruleset\ntable inet lab {\n  chain forward {\n    type filter hook forward priority 0; policy drop;\n    ct state established,related accept\n    ip saddr 10.66.1.0/24 ip daddr 10.66.2.0/24 accept  # internet -> dmz\n    ip saddr 10.66.1.0/24 ip daddr 10.66.3.0/24 accept  # internet -> corp\n    ip saddr 10.66.2.0/24 ip daddr 10.66.3.0/24 accept  # dmz -> corp\n    ip saddr 10.66.3.0/24 ip daddr 10.66.2.0/24 accept  # corp -> dmz\n    ip saddr 10.66.4.0/24 ip daddr 10.66.3.0/24 accept  # servers -> corp\n    ip saddr 10.66.6.0/24 ip daddr 10.66.3.0/24 accept  # mgmt -> corp\n    ip saddr 10.66.6.0/24 ip daddr 10.66.4.0/24 accept  # mgmt -> servers\n    ip saddr 10.66.6.0/24 ip daddr 10.66.5.0/24 accept  # mgmt -> data\n    ip saddr 10.66.6.0/24 ip daddr 10.66.2.0/24 accept  # mgmt -> dmz\n  }\n}\n",
+  "prediction": {
+    "sim_compromise": 0.5005599999999999,
+    "sim_se": 0.007885427613008695
+  }
+}

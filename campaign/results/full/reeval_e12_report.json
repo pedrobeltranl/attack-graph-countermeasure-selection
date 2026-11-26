@@ -1,0 +1,190 @@
+{
+  "perturbed": {
+    "mean": {
+      "AIS-GA+ front": 1.2505979279166666,
+      "AIS-GA+ front (fast)": 1.2506069545833334,
+      "ILS 2F front": 1.266978395416667,
+      "ILS front": 1.291463561666667,
+      "ILS front (equal time)": 1.2487064025,
+      "MILP (best-path)": 2.477208737083333
+    },
+    "vs_milp": {
+      "AIS-GA+ front vs MILP (best-path)": {
+        "n": 30,
+        "wins": 30,
+        "ties": 0,
+        "losses": 0,
+        "p": 9.313225746154785e-10,
+        "p_holm": 4.6566128730773926e-09
+      },
+      "AIS-GA+ front (fast) vs MILP (best-path)": {
+        "n": 30,
+        "wins": 30,
+        "ties": 0,
+        "losses": 0,
+        "p": 9.313225746154785e-10,
+        "p_holm": 4.6566128730773926e-09
+      },
+      "ILS 2F front vs MILP (best-path)": {
+        "n": 30,
+        "wins": 30,
+        "ties": 0,
+        "losses": 0,
+        "p": 9.313225746154785e-10,
+        "p_holm": 4.6566128730773926e-09
+      },
+      "ILS front vs MILP (best-path)": {
+        "n": 30,
+        "wins": 30,
+        "ties": 0,
+        "losses": 0,
+        "p": 9.313225746154785e-10,
+        "p_holm": 4.6566128730773926e-09
+      },
+      "ILS front (equal time) vs MILP (best-path)": {
+        "n": 30,
+        "wins": 30,
+        "ties": 0,
+        "losses": 0,
+        "p": 9.313225746154785e-10,
+        "p_holm": 4.6566128730773926e-09
+      }
+    },
+    "vs_proposed": {
+      "AIS-GA+ front vs AIS-GA+ front (fast)": {
+        "n": 30,
+        "wins": 1,
+        "ties": 27,
+        "losses": 2,
+        "p": 0.5,
+        "p_holm": 1.0
+      },
+      "AIS-GA+ front vs ILS 2F front": {
+        "n": 30,
+        "wins": 24,
+        "ties": 0,
+        "losses": 6,
+        "p": 0.0004359101876616478,
+        "p_holm": 0.0013077305629849434
+      },
+      "AIS-GA+ front vs ILS front": {
+        "n": 30,
+        "wins": 25,
+        "ties": 0,
+        "losses": 5,
+        "p": 1.6195699572563171e-06,
+        "p_holm": 6.4782798290252686e-06
+      },
+      "AIS-GA+ front vs ILS front (equal time)": {
+        "n": 30,
+        "wins": 12,
+        "ties": 0,
+        "losses": 18,
+        "p": 0.7486194763332605,
+        "p_holm": 1.0
+      },
+      "AIS-GA+ front vs MILP (best-path)": {
+        "n": 30,
+        "wins": 30,
+        "ties": 0,
+        "losses": 0,
+        "p": 9.313225746154785e-10,
+        "p_holm": 4.6566128730773926e-09
+      }
+    }
+  },
+  "detection": {
+    "mean": {
+      "AIS-GA+ front": 0.05644607291666667,
+      "AIS-GA+ front (fast)": 0.05644628333333335,
+      "ILS 2F front": 0.05329968958333334,
+      "ILS front": 0.05866583958333333,
+      "ILS front (equal time)": 0.05560595416666667,
+      "MILP (best-path)": 0.08830917083333333
+    },
+    "vs_milp": {
+      "AIS-GA+ front vs MILP (best-path)": {
+        "n": 30,
+        "wins": 21,
+        "ties": 0,
+        "losses": 9,
+        "p": 0.024855060502886772,
+        "p_holm": 0.09942024201154709
+      },
+      "AIS-GA+ front (fast) vs MILP (best-path)": {
+        "n": 30,
+        "wins": 21,
+        "ties": 0,
+        "losses": 9,
+        "p": 0.024855060502886772,
+        "p_holm": 0.09942024201154709
+      },
+      "ILS 2F front vs MILP (best-path)": {
+        "n": 30,
+        "wins": 21,
+        "ties": 0,
+        "losses": 9,
+        "p": 0.011705071665346622,
+        "p_holm": 0.05852535832673311
+      },
+      "ILS front vs MILP (best-path)": {
+        "n": 30,
+        "wins": 21,
+        "ties": 0,
+        "losses": 9,
+        "p": 0.027460814453661442,
+        "p_holm": 0.09942024201154709
+      },
+      "ILS front (equal time) vs MILP (best-path)": {
+        "n": 30,
+        "wins": 21,
+        "ties": 0,
+        "losses": 9,
+        "p": 0.024855060502886772,
+        "p_holm": 0.09942024201154709
+      }
+    },
+    "vs_proposed": {
+      "AIS-GA+ front vs AIS-GA+ front (fast)": {
+        "n": 30,
+        "wins": 1,
+        "ties": 28,
+        "losses": 1,
+        "p": 0.32736042300928847,
+        "p_holm": 0.9820812690278654
+      },
+      "AIS-GA+ front vs ILS 2F front": {
+        "n": 30,
+        "wins": 7,
+        "ties": 1,
+        "losses": 22,
+        "p": 0.999740277834347,
+        "p_holm": 0.999740277834347
+      },
+      "AIS-GA+ front vs ILS front": {
+        "n": 30,
+        "wins": 18,
+        "ties": 1,
+        "losses": 11,
+        "p": 0.16259324547903103,
+        "p_holm": 0.6503729819161241
+      },
+      "AIS-GA+ front vs ILS front (equal time)": {
+        "n": 30,
+        "wins": 17,
+        "ties": 1,
+        "losses": 12,
+        "p": 0.3769365788448523,
+        "p_holm": 0.9820812690278654
+      },
+      "AIS-GA+ front vs MILP (best-path)": {
+        "n": 30,
+        "wins": 21,
+        "ties": 0,
+        "losses": 9,
+        "p": 0.024855060502886772,
+        "p_holm": 0.12427530251443386
+      }
+    }
+  }
+}

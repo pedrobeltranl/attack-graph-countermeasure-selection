@@ -1,0 +1,568 @@
+% E1: Gap to the certified optimum across the compositional complexity level
+\begin{tabular}{lrrrrr}
+\toprule
+Group & Method & gap$_{lb}$ & \%best & time (s) & evals \\
+\midrule
+level=0.0 & Random & 1.2\% & 73\% & 0.1 & 236 \\
+ & Greedy ROI & 17.2\% & 0\% & 0.0 & 1 \\
+ & Greedy Incremental & 4.0\% & 43\% & 0.0 & 22 \\
+ & Greedy+LS & 1.4\% & 70\% & 0.0 & 53 \\
+ & Standard GA & 0.0\% & 100\% & 0.2 & 251 \\
+ & Standard AIS & 0.0\% & 100\% & 0.7 & 227 \\
+ & Hybrid AIS-GA & 0.0\% & 93\% & 0.4 & 217 \\
+ & Hybrid AIS-GA+ & 0.0\% & 100\% & 0.5 & 254 \\
+ & AIS-GA+ core & 0.0\% & 100\% & 0.5 & 254 \\
+ & GA (equal evals) & 0.0\% & 100\% & -- & 254 \\
+\midrule
+level=0.25 & Random & 1.8\% & 53\% & 0.1 & 244 \\
+ & Greedy ROI & 85.9\% & 0\% & 0.0 & 1 \\
+ & Greedy Incremental & 3.3\% & 47\% & 0.0 & 19 \\
+ & Greedy+LS & 1.4\% & 73\% & 0.0 & 38 \\
+ & Standard GA & 0.2\% & 97\% & 0.2 & 244 \\
+ & Standard AIS & 0.2\% & 97\% & 0.6 & 209 \\
+ & Hybrid AIS-GA & 0.3\% & 93\% & 0.4 & 198 \\
+ & Hybrid AIS-GA+ & 0.0\% & 100\% & 0.5 & 253 \\
+ & AIS-GA+ core & 0.0\% & 100\% & 0.5 & 253 \\
+ & GA (equal evals) & 0.0\% & 100\% & -- & 253 \\
+\midrule
+level=0.5 & Random & 73.1\% & 0\% & 1.1 & 4522 \\
+ & Greedy ROI & 446.4\% & 0\% & 0.0 & 1 \\
+ & Greedy Incremental & 36.0\% & 3\% & 0.0 & 63 \\
+ & Greedy+LS & 11.9\% & 37\% & 0.1 & 268 \\
+ & Standard GA & 0.2\% & 90\% & 4.2 & 16210 \\
+ & Standard AIS & 0.8\% & 77\% & 2.6 & 6494 \\
+ & Hybrid AIS-GA & 0.9\% & 73\% & 1.9 & 5740 \\
+ & Hybrid AIS-GA+ & 0.0\% & 100\% & 5.9 & 21271 \\
+ & AIS-GA+ core & 0.0\% & 100\% & 5.2 & 18762 \\
+ & GA (equal evals) & 0.0\% & 100\% & -- & 21271 \\
+\midrule
+level=0.75 & Random & 290.9\% & 0\% & 3.3 & 12856 \\
+ & Greedy ROI & 1280.5\% & 0\% & 0.0 & 1 \\
+ & Greedy Incremental & 88.4\% & 0\% & 0.0 & 111 \\
+ & Greedy+LS & 21.8\% & 23\% & 0.2 & 637 \\
+ & Standard GA & 20.2\% & 0\% & 22.9 & 88730 \\
+ & Standard AIS & 13.3\% & 30\% & 11.4 & 38662 \\
+ & Hybrid AIS-GA & 6.1\% & 57\% & 9.6 & 35896 \\
+ & Hybrid AIS-GA+ & 0.6\% & 90\% & 45.3 & 176991 \\
+ & AIS-GA+ core & 1.7\% & 83\% & 35.8 & 137343 \\
+ & GA (equal evals) & 6.9\% & 20\% & -- & 176991 \\
+\midrule
+level=1.0 & Random & 179.6\% & 0\% & 3.7 & 13606 \\
+ & Greedy ROI & 565.2\% & 3\% & 0.0 & 1 \\
+ & Greedy Incremental & 67.5\% & 0\% & 0.0 & 74 \\
+ & Greedy+LS & 11.8\% & 37\% & 0.1 & 343 \\
+ & Standard GA & 7.9\% & 30\% & 14.1 & 51767 \\
+ & Standard AIS & 3.9\% & 53\% & 8.4 & 25491 \\
+ & Hybrid AIS-GA & 1.2\% & 87\% & 7.0 & 24128 \\
+ & Hybrid AIS-GA+ & 0.4\% & 97\% & 33.1 & 122647 \\
+ & AIS-GA+ core & 0.6\% & 93\% & 28.0 & 101991 \\
+ & GA (equal evals) & 0.7\% & 90\% & -- & 122647 \\
+\bottomrule
+\end{tabular}
+
+% E10: Optimizing simulated multi-path risk vs the exact best-path optimum (real KEV, per-zone)
+\begin{tabular}{lrrrrr}
+\toprule
+Group & Method & gap$_{lb}$ & \%best & time (s) & evals \\
+\midrule
+size=L, budget_frac=0.08 & MILP (best-path) & -- & 0\% & 5.6 & 0 \\
+ & Greedy+LS & -- & 40\% & 82.5 & 4257 \\
+ & ILS & -- & 100\% & 5970.9 & 300000 \\
+ & Standard GA & -- & 0\% & 5601.9 & 300000 \\
+ & Hybrid AIS-GA+ & -- & 73\% & 4753.4 & 240420 \\
+\midrule
+size=L, budget_frac=0.15 & MILP (best-path) & -- & 0\% & 7.3 & 0 \\
+ & Greedy+LS & -- & 47\% & 142.8 & 6160 \\
+ & ILS & -- & 93\% & 6452.8 & 300000 \\
+ & Standard GA & -- & 0\% & 5950.6 & 300000 \\
+ & Hybrid AIS-GA+ & -- & 67\% & 5030.8 & 240708 \\
+\midrule
+size=M, budget_frac=0.08 & MILP (best-path) & -- & 0\% & 1.7 & 0 \\
+ & Greedy+LS & -- & 60\% & 14.4 & 2506 \\
+ & ILS & -- & 100\% & 2180.4 & 300000 \\
+ & Standard GA & -- & 0\% & 1696.8 & 300000 \\
+ & Hybrid AIS-GA+ & -- & 67\% & 1412.9 & 240112 \\
+\midrule
+size=M, budget_frac=0.15 & MILP (best-path) & -- & 0\% & 2.5 & 0 \\
+ & Greedy+LS & -- & 33\% & 61.3 & 9926 \\
+ & ILS & -- & 87\% & 1918.6 & 300000 \\
+ & Standard GA & -- & 0\% & 1789.3 & 300000 \\
+ & Hybrid AIS-GA+ & -- & 60\% & 1448.0 & 241897 \\
+\bottomrule
+\end{tabular}
+
+% E11: Anytime: quality vs simulated evaluations (real KEV, per-zone)
+\begin{tabular}{lrrrrr}
+\toprule
+Group & Method & gap$_{lb}$ & \%best & time (s) & evals \\
+\midrule
+size=L, budget_frac=0.08 & MILP (best-path) & -- & 0\% & 6.2 & 0 \\
+ & Greedy+LS & -- & 33\% & 53.5 & 3850 \\
+ & ILS & -- & 73\% & 678.1 & 50000 \\
+ & ILS 2F & -- & 67\% & 1875.9 & 50000 \\
+ & AIS-GA+ 2F & -- & 93\% & 3956.8 & 50000 \\
+\midrule
+size=L, budget_frac=0.15 & MILP (best-path) & -- & 0\% & 7.0 & 0 \\
+ & Greedy+LS & -- & 60\% & 131.7 & 8060 \\
+ & ILS & -- & 73\% & 798.8 & 50000 \\
+ & ILS 2F & -- & 33\% & 2739.2 & 50000 \\
+ & AIS-GA+ 2F & -- & 93\% & 6148.3 & 50000 \\
+\midrule
+size=M, budget_frac=0.08 & MILP (best-path) & -- & 0\% & 1.7 & 0 \\
+ & Greedy+LS & -- & 67\% & 12.7 & 2471 \\
+ & ILS & -- & 93\% & 257.3 & 50000 \\
+ & ILS 2F & -- & 100\% & 557.1 & 50000 \\
+ & AIS-GA+ 2F & -- & 100\% & 885.9 & 50000 \\
+\midrule
+size=M, budget_frac=0.15 & MILP (best-path) & -- & 0\% & 2.3 & 0 \\
+ & Greedy+LS & -- & 60\% & 48.9 & 9226 \\
+ & ILS & -- & 73\% & 268.3 & 50000 \\
+ & ILS 2F & -- & 60\% & 839.8 & 50000 \\
+ & AIS-GA+ 2F & -- & 87\% & 1721.8 & 50000 \\
+\bottomrule
+\end{tabular}
+
+% E12: Risk-cost front: one population over 8 budget levels vs ILS per level
+\begin{tabular}{lrrrrr}
+\toprule
+Group & Method & gap$_{lb}$ & \%best & time (s) & evals \\
+\midrule
+size=L & MILP (best-path) & -- & 0\% & 45.4 & -- \\
+ & ILS front & -- & 0\% & 1617.4 & 100000 \\
+ & ILS 2F front & -- & 0\% & 4550.0 & 100000 \\
+ & ILS front (equal time) & -- & 73\% & 12057.0 & 100000 \\
+ & AIS-GA+ front & -- & 20\% & 17786.8 & 100000 \\
+ & AIS-GA+ front (fast) & -- & 20\% & 17752.5 & 100000 \\
+\midrule
+size=M & MILP (best-path) & -- & 0\% & 14.2 & -- \\
+ & ILS front & -- & 7\% & 577.8 & 100000 \\
+ & ILS 2F front & -- & 7\% & 1422.5 & 100000 \\
+ & ILS front (equal time) & -- & 33\% & 5528.3 & 100000 \\
+ & AIS-GA+ front & -- & 53\% & 13356.0 & 100000 \\
+ & AIS-GA+ front (fast) & -- & 53\% & 14586.2 & 100000 \\
+\bottomrule
+\end{tabular}
+
+% E13: Ablation and sensitivity of AIS-GA+ front (risk-cost front)
+\begin{tabular}{lrrrrr}
+\toprule
+Group & Method & gap$_{lb}$ & \%best & time (s) & evals \\
+\midrule
+size=L & AIS-GA+ front & -- & 0\% & 10073.1 & 100000 \\
+ & ILS front & -- & 0\% & 1590.0 & 100000 \\
+ & AIS-GA+ front -transfer & -- & 0\% & 20258.0 & 100000 \\
+ & AIS-GA+ front -screening & -- & 0\% & 5725.6 & 100000 \\
+ & AIS-GA+ front -milp & -- & 0\% & 10063.2 & 100000 \\
+ & AIS-GA+ front @50k & -- & 0\% & 3340.5 & 50000 \\
+ & ILS front @50k & -- & 0\% & 831.2 & 50000 \\
+ & AIS-GA+ front @200k & -- & 0\% & 30721.0 & 200000 \\
+ & ILS front @200k & -- & 0\% & 3175.2 & 200000 \\
+ & AIS-GA+ front 4L & -- & 0\% & 10014.8 & 100000 \\
+ & ILS front 4L & -- & 0\% & 1622.2 & 100000 \\
+ & AIS-GA+ front 16L & -- & 80\% & 8189.0 & 100000 \\
+ & ILS front 16L & -- & 20\% & 1665.5 & 100000 \\
+ & AIS-GA+ front pt0.25 & -- & 0\% & 11276.1 & 100000 \\
+ & AIS-GA+ front pt0.75 & -- & 0\% & 8940.0 & 100000 \\
+ & AIS-GA+ front c5 & -- & 0\% & 7485.3 & 100000 \\
+ & AIS-GA+ front c20 & -- & 0\% & 14940.5 & 100000 \\
+\midrule
+size=M & AIS-GA+ front & -- & 0\% & 9007.6 & 100000 \\
+ & ILS front & -- & 0\% & 795.7 & 100000 \\
+ & AIS-GA+ front -transfer & -- & 0\% & 39044.3 & 100000 \\
+ & AIS-GA+ front -screening & -- & 0\% & 2593.0 & 100000 \\
+ & AIS-GA+ front -milp & -- & 0\% & 8855.8 & 100000 \\
+ & AIS-GA+ front @50k & -- & 0\% & 2458.0 & 50000 \\
+ & ILS front @50k & -- & 0\% & 393.5 & 50000 \\
+ & AIS-GA+ front @200k & -- & 0\% & 28238.9 & 200000 \\
+ & ILS front @200k & -- & 0\% & 1543.4 & 200000 \\
+ & AIS-GA+ front 4L & -- & 0\% & 6342.7 & 100000 \\
+ & ILS front 4L & -- & 0\% & 792.0 & 100000 \\
+ & AIS-GA+ front 16L & -- & 90\% & 7100.1 & 100000 \\
+ & ILS front 16L & -- & 10\% & 782.2 & 100000 \\
+ & AIS-GA+ front pt0.25 & -- & 0\% & 9978.8 & 100000 \\
+ & AIS-GA+ front pt0.75 & -- & 0\% & 7208.2 & 100000 \\
+ & AIS-GA+ front c5 & -- & 0\% & 6201.8 & 100000 \\
+ & AIS-GA+ front c20 & -- & 0\% & 14492.8 & 100000 \\
+\bottomrule
+\end{tabular}
+
+% E14: AIS-GA+ front without clone screening vs ILS at equal wall time
+\begin{tabular}{lrrrrr}
+\toprule
+Group & Method & gap$_{lb}$ & \%best & time (s) & evals \\
+\midrule
+size=L & ILS front & -- & 0\% & 1757.2 & 100000 \\
+ & AIS-GA+ front -screening & -- & 87\% & 4985.3 & 100000 \\
+\midrule
+size=M & ILS front & -- & 0\% & 607.6 & 100000 \\
+ & AIS-GA+ front -screening & -- & 73\% & 2701.7 & 100000 \\
+\bottomrule
+\end{tabular}
+
+% E2: Ablation of the AIS-GA+ components on the complex levels
+\begin{tabular}{lrrrrr}
+\toprule
+Group & Method & gap$_{lb}$ & \%best & time (s) & evals \\
+\midrule
+level=0.5 & Hybrid AIS-GA+ & 0.0\% & 100\% & 5.8 & 21349 \\
+ & AIS-GA+ core & 0.4\% & 96\% & 5.2 & 18721 \\
+ & AIS-GA+ -ls & 0.0\% & 100\% & 5.9 & 21370 \\
+ & AIS-GA+ -crepair & 0.0\% & 100\% & 5.2 & 18690 \\
+ & AIS-GA+ -memory & 0.0\% & 100\% & 6.0 & 21347 \\
+ & AIS-GA+ -diversity & 2.9\% & 72\% & 1.8 & 5358 \\
+ & Hybrid AIS-GA & 3.8\% & 64\% & 1.8 & 5552 \\
+\midrule
+level=0.75 & Hybrid AIS-GA+ & 0.2\% & 90\% & 45.7 & 179595 \\
+ & AIS-GA+ core & 2.6\% & 76\% & 35.4 & 137427 \\
+ & AIS-GA+ -ls & 1.9\% & 84\% & 46.6 & 179741 \\
+ & AIS-GA+ -crepair & 1.3\% & 94\% & 35.1 & 137060 \\
+ & AIS-GA+ -memory & 0.1\% & 92\% & 45.9 & 179632 \\
+ & AIS-GA+ -diversity & 5.3\% & 64\% & 9.8 & 35782 \\
+ & Hybrid AIS-GA & 5.4\% & 58\% & 10.0 & 37153 \\
+\midrule
+level=1.0 & Hybrid AIS-GA+ & 0.2\% & 96\% & 33.2 & 121685 \\
+ & AIS-GA+ core & 0.6\% & 86\% & 27.7 & 102002 \\
+ & AIS-GA+ -ls & 0.1\% & 96\% & 33.4 & 121806 \\
+ & AIS-GA+ -crepair & 0.4\% & 92\% & 28.1 & 101844 \\
+ & AIS-GA+ -memory & 0.0\% & 100\% & 33.2 & 121315 \\
+ & AIS-GA+ -diversity & 2.3\% & 74\% & 7.0 & 23803 \\
+ & Hybrid AIS-GA & 4.4\% & 66\% & 7.1 & 23983 \\
+\bottomrule
+\end{tabular}
+
+% E3: Large instances: certified bounds with a time-limited MILP
+\begin{tabular}{lrrrrr}
+\toprule
+Group & Method & gap$_{lb}$ & \%best & time (s) & evals \\
+\midrule
+scale=L, level=0.75 & Greedy Incremental & 91.5\% & 0\% & 0.1 & 110 \\
+ & Greedy+LS & 27.3\% & 20\% & 0.5 & 690 \\
+ & Standard GA & 15.1\% & 0\% & 67.7 & 91032 \\
+ & Standard AIS & 9.4\% & 27\% & 32.3 & 40879 \\
+ & Hybrid AIS-GA & 11.1\% & 40\% & 29.1 & 38759 \\
+ & Hybrid AIS-GA+ & 0.0\% & 100\% & 141.1 & 191372 \\
+ & AIS-GA+ core & 2.7\% & 73\% & 106.8 & 141530 \\
+ & GA (equal evals) & 7.4\% & 13\% & -- & 191372 \\
+\midrule
+scale=L, level=1.0 & Greedy Incremental & 46.9\% & 0\% & 0.1 & 74 \\
+ & Greedy+LS & 16.7\% & 13\% & 0.3 & 329 \\
+ & Standard GA & 5.2\% & 13\% & 42.3 & 52559 \\
+ & Standard AIS & 3.3\% & 33\% & 21.6 & 25254 \\
+ & Hybrid AIS-GA & 2.5\% & 60\% & 19.5 & 24635 \\
+ & Hybrid AIS-GA+ & 0.0\% & 100\% & 99.0 & 123527 \\
+ & AIS-GA+ core & 1.0\% & 73\% & 82.7 & 102647 \\
+ & GA (equal evals) & 1.0\% & 73\% & -- & 123527 \\
+\midrule
+scale=XL, level=0.75 & Greedy Incremental & 79.6\% & 0\% & 0.2 & 108 \\
+ & Greedy+LS & 19.9\% & 27\% & 1.2 & 716 \\
+ & Standard GA & 22.0\% & 0\% & 155.5 & 91459 \\
+ & Standard AIS & 13.5\% & 40\% & 76.3 & 43208 \\
+ & Hybrid AIS-GA & 10.1\% & 33\% & 64.2 & 38311 \\
+ & Hybrid AIS-GA+ & 0.0\% & 93\% & 339.3 & 196272 \\
+ & AIS-GA+ core & 1.0\% & 73\% & 245.7 & 142247 \\
+ & GA (equal evals) & 11.1\% & 27\% & -- & 196272 \\
+\midrule
+scale=XL, level=1.0 & Greedy Incremental & 50.1\% & 0\% & 0.1 & 70 \\
+ & Greedy+LS & 16.6\% & 20\% & 0.6 & 359 \\
+ & Standard GA & 9.9\% & 0\% & 96.2 & 52621 \\
+ & Standard AIS & 4.7\% & 53\% & 53.7 & 28342 \\
+ & Hybrid AIS-GA & 4.5\% & 60\% & 45.4 & 25615 \\
+ & Hybrid AIS-GA+ & 0.5\% & 93\% & 232.7 & 125127 \\
+ & AIS-GA+ core & 1.7\% & 80\% & 192.0 & 102931 \\
+ & GA (equal evals) & 1.6\% & 67\% & -- & 125127 \\
+\midrule
+scale=XXL, level=0.75 & Greedy Incremental & 87.5\% & 0\% & 0.3 & 107 \\
+ & Greedy+LS & 23.8\% & 13\% & 2.7 & 826 \\
+ & Standard GA & 17.8\% & 7\% & 305.7 & 92227 \\
+ & Standard AIS & 12.4\% & 53\% & 143.3 & 42532 \\
+ & Hybrid AIS-GA & 5.8\% & 53\% & 131.6 & 39581 \\
+ & Hybrid AIS-GA+ & 0.7\% & 87\% & 674.0 & 199657 \\
+ & AIS-GA+ core & 10.6\% & 73\% & 480.8 & 142653 \\
+ & GA (equal evals) & 12.3\% & 33\% & -- & 199657 \\
+\midrule
+scale=XXL, level=1.0 & Greedy Incremental & 55.9\% & 0\% & 0.2 & 69 \\
+ & Greedy+LS & 21.3\% & 7\% & 1.3 & 373 \\
+ & Standard GA & 12.3\% & 13\% & 191.7 & 52249 \\
+ & Standard AIS & 8.4\% & 40\% & 99.9 & 27383 \\
+ & Hybrid AIS-GA & 8.0\% & 47\% & 86.9 & 25358 \\
+ & Hybrid AIS-GA+ & 0.0\% & 100\% & 464.8 & 126924 \\
+ & AIS-GA+ core & 2.9\% & 80\% & 378.2 & 103046 \\
+ & GA (equal evals) & 2.7\% & 80\% & -- & 126924 \\
+\midrule
+scale=XXXL, level=0.75 & Greedy Incremental & 66.9\% & 0\% & 0.7 & 109 \\
+ & Greedy+LS & 37.0\% & 0\% & 4.6 & 684 \\
+ & Standard GA & 27.4\% & 7\% & 675.0 & 91776 \\
+ & Standard AIS & 20.5\% & 40\% & 313.8 & 41934 \\
+ & Hybrid AIS-GA & 12.1\% & 53\% & 295.3 & 39709 \\
+ & Hybrid AIS-GA+ & 2.5\% & 93\% & 1584.1 & 204686 \\
+ & AIS-GA+ core & 12.2\% & 53\% & 1076.7 & 142246 \\
+ & GA (equal evals) & 11.7\% & 20\% & -- & 204686 \\
+\midrule
+scale=XXXL, level=1.0 & Greedy Incremental & 37.5\% & 7\% & 0.5 & 73 \\
+ & Greedy+LS & 15.5\% & 20\% & 2.2 & 329 \\
+ & Standard GA & 8.5\% & 0\% & 425.8 & 52378 \\
+ & Standard AIS & 7.8\% & 40\% & 217.0 & 26756 \\
+ & Hybrid AIS-GA & 8.2\% & 53\% & 206.7 & 25808 \\
+ & Hybrid AIS-GA+ & 0.0\% & 100\% & 1079.3 & 127819 \\
+ & AIS-GA+ core & 1.2\% & 80\% & 857.5 & 102878 \\
+ & GA (equal evals) & 3.9\% & 47\% & -- & 127819 \\
+\bottomrule
+\end{tabular}
+
+% E4: Scenarios from real KEV CVEs / EPSS / ATT&CK-D3FEND, operational profiles
+\begin{tabular}{lrrrrr}
+\toprule
+Group & Method & gap$_{lb}$ & \%best & time (s) & evals \\
+\midrule
+size=L, budget_frac=0.12, profile=sampled & Greedy Incremental & 19.4\% & 27\% & 0.0 & 21 \\
+ & Greedy+LS & 19.4\% & 27\% & 0.1 & 66 \\
+ & Standard GA & 0.0\% & 100\% & 19.7 & 10824 \\
+ & Standard AIS & 0.2\% & 93\% & 7.5 & 3606 \\
+ & Hybrid AIS-GA & 0.2\% & 93\% & 7.1 & 3750 \\
+ & Hybrid AIS-GA+ & 0.0\% & 100\% & 58.0 & 31339 \\
+ & AIS-GA+ core & 0.0\% & 100\% & 53.6 & 28654 \\
+ & GA (equal evals) & 0.0\% & 100\% & -- & 31339 \\
+\midrule
+size=L, budget_frac=0.2, profile=sampled & Greedy Incremental & 3.3\% & 87\% & 0.1 & 40 \\
+ & Greedy+LS & 3.3\% & 87\% & 0.2 & 147 \\
+ & Standard GA & 0.1\% & 100\% & 33.4 & 18813 \\
+ & Standard AIS & 24.5\% & 73\% & 12.6 & 6455 \\
+ & Hybrid AIS-GA & 15.2\% & 80\% & 10.9 & 6099 \\
+ & Hybrid AIS-GA+ & 0.1\% & 100\% & 57.2 & 32287 \\
+ & AIS-GA+ core & 0.1\% & 100\% & 54.0 & 29608 \\
+ & GA (equal evals) & 0.1\% & 100\% & -- & 32287 \\
+\midrule
+size=M, budget_frac=0.12, profile=sampled & Greedy Incremental & 34.8\% & 20\% & 0.0 & 21 \\
+ & Greedy+LS & 34.8\% & 20\% & 0.0 & 66 \\
+ & Standard GA & 0.0\% & 100\% & 6.2 & 10842 \\
+ & Standard AIS & 0.0\% & 100\% & 2.9 & 3574 \\
+ & Hybrid AIS-GA & 0.0\% & 100\% & 2.4 & 3693 \\
+ & Hybrid AIS-GA+ & 0.0\% & 100\% & 17.5 & 31192 \\
+ & AIS-GA+ core & 0.0\% & 100\% & 16.3 & 28580 \\
+ & GA (equal evals) & 0.0\% & 100\% & -- & 31192 \\
+\midrule
+size=M, budget_frac=0.15, profile=grounded & Greedy Incremental & 1.1\% & 90\% & 0.0 & 29 \\
+ & Greedy+LS & 0.1\% & 100\% & 0.1 & 113 \\
+ & Standard GA & 0.1\% & 100\% & 7.5 & 13497 \\
+ & Standard AIS & 0.1\% & 100\% & 3.1 & 4610 \\
+ & Hybrid AIS-GA & 0.1\% & 100\% & 2.8 & 4577 \\
+ & Hybrid AIS-GA+ & 0.1\% & 100\% & 16.8 & 31388 \\
+ & AIS-GA+ core & 0.1\% & 100\% & 15.6 & 28458 \\
+ & GA (equal evals) & 0.1\% & 100\% & -- & 31388 \\
+\midrule
+size=M, budget_frac=0.2, profile=sampled & Greedy Incremental & 2.7\% & 80\% & 0.0 & 40 \\
+ & Greedy+LS & 2.7\% & 80\% & 0.1 & 147 \\
+ & Standard GA & 0.9\% & 93\% & 10.3 & 18945 \\
+ & Standard AIS & 23.1\% & 80\% & 4.4 & 6386 \\
+ & Hybrid AIS-GA & 25.6\% & 80\% & 3.6 & 6027 \\
+ & Hybrid AIS-GA+ & 0.1\% & 100\% & 17.8 & 32111 \\
+ & AIS-GA+ core & 0.1\% & 100\% & 16.6 & 29606 \\
+ & GA (equal evals) & 0.1\% & 100\% & -- & 32111 \\
+\midrule
+size=S, budget_frac=0.12, profile=sampled & Greedy Incremental & 16.2\% & 60\% & 0.0 & 21 \\
+ & Greedy+LS & 16.2\% & 60\% & 0.0 & 64 \\
+ & Standard GA & 0.1\% & 100\% & 2.1 & 10840 \\
+ & Standard AIS & 2.4\% & 73\% & 1.5 & 3602 \\
+ & Hybrid AIS-GA & 2.4\% & 73\% & 1.1 & 3817 \\
+ & Hybrid AIS-GA+ & 0.1\% & 100\% & 6.2 & 30699 \\
+ & AIS-GA+ core & 0.1\% & 100\% & 5.5 & 28382 \\
+ & GA (equal evals) & 0.1\% & 100\% & -- & 30699 \\
+\midrule
+size=S, budget_frac=0.2, profile=sampled & Greedy Incremental & 23.8\% & 73\% & 0.0 & 40 \\
+ & Greedy+LS & 11.8\% & 80\% & 0.0 & 151 \\
+ & Standard GA & 1.5\% & 93\% & 3.5 & 19117 \\
+ & Standard AIS & 77.5\% & 40\% & 2.1 & 6399 \\
+ & Hybrid AIS-GA & 26.5\% & 67\% & 1.4 & 6104 \\
+ & Hybrid AIS-GA+ & 0.2\% & 100\% & 6.3 & 31786 \\
+ & AIS-GA+ core & 0.2\% & 100\% & 5.6 & 29417 \\
+ & GA (equal evals) & 0.2\% & 100\% & -- & 31786 \\
+\midrule
+size=XL, budget_frac=0.12, profile=sampled & Greedy Incremental & 15.4\% & 20\% & 0.1 & 21 \\
+ & Greedy+LS & 15.4\% & 20\% & 0.3 & 66 \\
+ & Standard GA & 0.0\% & 100\% & 57.9 & 10807 \\
+ & Standard AIS & 0.0\% & 100\% & 19.8 & 3639 \\
+ & Hybrid AIS-GA & 0.0\% & 100\% & 19.2 & 3704 \\
+ & Hybrid AIS-GA+ & 0.0\% & 100\% & 165.5 & 31297 \\
+ & AIS-GA+ core & 0.0\% & 100\% & 157.8 & 28677 \\
+ & GA (equal evals) & 0.0\% & 100\% & -- & 31297 \\
+\midrule
+size=XL, budget_frac=0.2, profile=sampled & Greedy Incremental & 6.1\% & 87\% & 0.2 & 40 \\
+ & Greedy+LS & 6.1\% & 87\% & 0.7 & 147 \\
+ & Standard GA & 0.1\% & 100\% & 100.6 & 18839 \\
+ & Standard AIS & 23.7\% & 80\% & 34.4 & 6572 \\
+ & Hybrid AIS-GA & 15.3\% & 87\% & 32.1 & 6165 \\
+ & Hybrid AIS-GA+ & 0.1\% & 100\% & 175.3 & 32359 \\
+ & AIS-GA+ core & 0.1\% & 100\% & 159.3 & 29593 \\
+ & GA (equal evals) & 0.1\% & 100\% & -- & 32359 \\
+\bottomrule
+\end{tabular}
+
+% E6: Sensitivity of the ranking to modeled parameters (weights, eff, cost)
+\begin{tabular}{lrrrrr}
+\toprule
+Group & Method & gap$_{lb}$ & \%best & time (s) & evals \\
+\midrule
+perturb=ac_high & Greedy Incremental & 5.1\% & 75\% & 0.0 & 32 \\
+ & Greedy+LS & 5.1\% & 75\% & 0.1 & 103 \\
+ & Standard GA & 0.1\% & 100\% & 7.4 & 13646 \\
+ & Hybrid AIS-GA & 5.1\% & 75\% & 2.8 & 4618 \\
+ & Hybrid AIS-GA+ & 0.1\% & 100\% & 16.8 & 31142 \\
+\midrule
+perturb=ac_low & Greedy Incremental & 4.9\% & 88\% & 0.0 & 32 \\
+ & Greedy+LS & 4.9\% & 88\% & 0.1 & 103 \\
+ & Standard GA & 0.1\% & 100\% & 7.5 & 13595 \\
+ & Hybrid AIS-GA & 4.9\% & 88\% & 2.9 & 4742 \\
+ & Hybrid AIS-GA+ & 0.1\% & 100\% & 17.4 & 31350 \\
+\midrule
+perturb=cost_high & Greedy Incremental & 4.9\% & 75\% & 0.0 & 32 \\
+ & Greedy+LS & 4.9\% & 75\% & 0.1 & 103 \\
+ & Standard GA & 0.1\% & 100\% & 7.4 & 13656 \\
+ & Hybrid AIS-GA & 4.9\% & 75\% & 2.8 & 4660 \\
+ & Hybrid AIS-GA+ & 0.1\% & 100\% & 16.7 & 31201 \\
+\midrule
+perturb=cost_low & Greedy Incremental & 4.9\% & 75\% & 0.0 & 32 \\
+ & Greedy+LS & 4.9\% & 75\% & 0.1 & 103 \\
+ & Standard GA & 0.1\% & 100\% & 7.3 & 13656 \\
+ & Hybrid AIS-GA & 4.9\% & 75\% & 2.9 & 4660 \\
+ & Hybrid AIS-GA+ & 0.1\% & 100\% & 17.2 & 31201 \\
+\midrule
+perturb=eff_high & Greedy Incremental & 40.4\% & 62\% & 0.0 & 32 \\
+ & Greedy+LS & 40.4\% & 62\% & 0.1 & 103 \\
+ & Standard GA & 0.1\% & 100\% & 7.5 & 13631 \\
+ & Hybrid AIS-GA & 20.1\% & 75\% & 3.0 & 4771 \\
+ & Hybrid AIS-GA+ & 0.1\% & 100\% & 16.9 & 30950 \\
+\midrule
+perturb=eff_low & Greedy Incremental & 5.3\% & 88\% & 0.0 & 32 \\
+ & Greedy+LS & 5.3\% & 88\% & 0.1 & 103 \\
+ & Standard GA & 0.0\% & 100\% & 7.3 & 13626 \\
+ & Hybrid AIS-GA & 5.3\% & 88\% & 3.0 & 4753 \\
+ & Hybrid AIS-GA+ & 0.0\% & 100\% & 16.9 & 31491 \\
+\midrule
+perturb=lateral_low & Greedy Incremental & 5.1\% & 88\% & 0.0 & 32 \\
+ & Greedy+LS & 5.1\% & 88\% & 0.0 & 103 \\
+ & Standard GA & 0.1\% & 100\% & 6.8 & 13614 \\
+ & Hybrid AIS-GA & 5.1\% & 88\% & 2.8 & 4674 \\
+ & Hybrid AIS-GA+ & 0.1\% & 100\% & 16.9 & 31377 \\
+\midrule
+perturb=nominal & Greedy Incremental & 4.9\% & 75\% & 0.0 & 32 \\
+ & Greedy+LS & 4.9\% & 75\% & 0.1 & 103 \\
+ & Standard GA & 0.1\% & 100\% & 7.4 & 13656 \\
+ & Hybrid AIS-GA & 4.9\% & 75\% & 2.8 & 4660 \\
+ & Hybrid AIS-GA+ & 0.1\% & 100\% & 16.9 & 31201 \\
+\midrule
+perturb=ui_high & Greedy Incremental & 2.1\% & 62\% & 0.0 & 33 \\
+ & Greedy+LS & 0.1\% & 100\% & 0.1 & 97 \\
+ & Standard GA & 0.1\% & 100\% & 7.0 & 13836 \\
+ & Hybrid AIS-GA & 0.1\% & 100\% & 3.0 & 4975 \\
+ & Hybrid AIS-GA+ & 0.1\% & 100\% & 16.8 & 31209 \\
+\midrule
+perturb=ui_low & Greedy Incremental & 29.8\% & 62\% & 0.0 & 32 \\
+ & Greedy+LS & 29.8\% & 62\% & 0.1 & 103 \\
+ & Standard GA & 0.1\% & 100\% & 7.2 & 13567 \\
+ & Hybrid AIS-GA & 6.2\% & 88\% & 2.8 & 4632 \\
+ & Hybrid AIS-GA+ & 0.1\% & 100\% & 16.5 & 31182 \\
+\bottomrule
+\end{tabular}
+
+% E7: Convergence: best-so-far objective per generation
+\begin{tabular}{lrrrrr}
+\toprule
+Group & Method & gap$_{lb}$ & \%best & time (s) & evals \\
+\midrule
+level=0.75 & Standard GA & -- & 0\% & 21.4 & 89006 \\
+ & Standard AIS & -- & 50\% & 11.1 & 39120 \\
+ & Hybrid AIS-GA & -- & 40\% & 9.4 & 36192 \\
+ & Hybrid AIS-GA+ & -- & 90\% & 44.9 & 177931 \\
+ & AIS-GA+ core & -- & 80\% & 35.3 & 136916 \\
+\midrule
+level=1.0 & Standard GA & -- & 20\% & 14.0 & 53131 \\
+ & Standard AIS & -- & 60\% & 8.3 & 27459 \\
+ & Hybrid AIS-GA & -- & 100\% & 7.4 & 25092 \\
+ & Hybrid AIS-GA+ & -- & 100\% & 33.6 & 124770 \\
+ & AIS-GA+ core & -- & 100\% & 27.6 & 103134 \\
+\bottomrule
+\end{tabular}
+
+% E8: Simulated compromise (common random numbers) on the complex regimes
+\begin{tabular}{lrrrrr}
+\toprule
+Group & Method & gap$_{lb}$ & \%best & time (s) & evals \\
+\midrule
+scale=L, level=0.75 & Greedy Incremental & -- & 0\% & 0.1 & 110 \\
+ & Greedy+LS & -- & 27\% & 0.5 & 723 \\
+ & Standard GA & -- & 3\% & 67.9 & 90010 \\
+ & Hybrid AIS-GA & -- & 33\% & 28.4 & 37041 \\
+ & Hybrid AIS-GA+ & -- & 100\% & 138.8 & 185266 \\
+ & GA (equal evals) & -- & 13\% & -- & 185266 \\
+\midrule
+scale=L, level=1.0 & Greedy Incremental & -- & 3\% & 0.1 & 73 \\
+ & Greedy+LS & -- & 33\% & 0.3 & 388 \\
+ & Standard GA & -- & 17\% & 41.9 & 52112 \\
+ & Hybrid AIS-GA & -- & 80\% & 20.4 & 25063 \\
+ & Hybrid AIS-GA+ & -- & 100\% & 98.6 & 124002 \\
+ & GA (equal evals) & -- & 73\% & -- & 124002 \\
+\midrule
+scale=XL, level=0.75 & Greedy Incremental & -- & 3\% & 0.2 & 108 \\
+ & Greedy+LS & -- & 27\% & 1.3 & 760 \\
+ & Standard GA & -- & 3\% & 159.6 & 91611 \\
+ & Hybrid AIS-GA & -- & 50\% & 68.6 & 39252 \\
+ & Hybrid AIS-GA+ & -- & 93\% & 332.1 & 194132 \\
+ & GA (equal evals) & -- & 20\% & -- & 194132 \\
+\midrule
+scale=XL, level=1.0 & Greedy Incremental & -- & 0\% & 0.1 & 74 \\
+ & Greedy+LS & -- & 17\% & 0.6 & 358 \\
+ & Standard GA & -- & 17\% & 99.2 & 53634 \\
+ & Hybrid AIS-GA & -- & 67\% & 48.0 & 25823 \\
+ & Hybrid AIS-GA+ & -- & 100\% & 230.7 & 126481 \\
+ & GA (equal evals) & -- & 77\% & -- & 126481 \\
+\midrule
+scale=None, level=0.75 & Greedy Incremental & -- & 3\% & 0.0 & 108 \\
+ & Greedy+LS & -- & 43\% & 0.2 & 622 \\
+ & Standard GA & -- & 13\% & 22.6 & 88887 \\
+ & Hybrid AIS-GA & -- & 63\% & 10.2 & 37404 \\
+ & Hybrid AIS-GA+ & -- & 100\% & 45.5 & 177050 \\
+ & GA (equal evals) & -- & 30\% & -- & 177050 \\
+\midrule
+scale=None, level=1.0 & Greedy Incremental & -- & 0\% & 0.0 & 75 \\
+ & Greedy+LS & -- & 30\% & 0.1 & 352 \\
+ & Standard GA & -- & 30\% & 14.0 & 52184 \\
+ & Hybrid AIS-GA & -- & 73\% & 7.1 & 23973 \\
+ & Hybrid AIS-GA+ & -- & 100\% & 33.1 & 122063 \\
+ & GA (equal evals) & -- & 80\% & -- & 122063 \\
+\bottomrule
+\end{tabular}
+
+% E9: Real KEV scenarios with per-zone deployment and operational dependencies
+\begin{tabular}{lrrrrr}
+\toprule
+Group & Method & gap$_{lb}$ & \%best & time (s) & evals \\
+\midrule
+size=L, budget_frac=0.08 & Greedy Incremental & 108.7\% & 0\% & 0.3 & 192 \\
+ & Greedy+LS & 17.7\% & 20\% & 4.8 & 3015 \\
+ & Standard GA & 289.2\% & 0\% & 742.4 & 427618 \\
+ & Hybrid AIS-GA & 53.0\% & 0\% & 668.3 & 399743 \\
+ & Hybrid AIS-GA+ & 6.6\% & 47\% & 2113.6 & 1235240 \\
+ & GA (equal evals) & 192.2\% & 0\% & -- & 1235240 \\
+\midrule
+size=L, budget_frac=0.15 & Greedy Incremental & 49.3\% & 0\% & 0.6 & 381 \\
+ & Greedy+LS & 21.9\% & 27\% & 13.2 & 7688 \\
+ & Standard GA & 746.8\% & 0\% & 1035.3 & 603032 \\
+ & Hybrid AIS-GA & 46.1\% & 0\% & 949.2 & 560530 \\
+ & Hybrid AIS-GA+ & 8.4\% & 47\% & 2239.0 & 1306314 \\
+ & GA (equal evals) & 520.9\% & 0\% & -- & 1306314 \\
+\midrule
+size=M, budget_frac=0.08 & Greedy Incremental & 65.3\% & 7\% & 0.1 & 189 \\
+ & Greedy+LS & 16.1\% & 33\% & 1.5 & 2802 \\
+ & Standard GA & 278.5\% & 0\% & 210.4 & 414204 \\
+ & Hybrid AIS-GA & 51.9\% & 0\% & 174.6 & 337040 \\
+ & Hybrid AIS-GA+ & 9.0\% & 53\% & 604.8 & 1168889 \\
+ & GA (equal evals) & 213.0\% & 0\% & -- & 1168889 \\
+\midrule
+size=M, budget_frac=0.15 & Greedy Incremental & 35.4\% & 7\% & 0.2 & 358 \\
+ & Greedy+LS & 12.3\% & 27\% & 4.0 & 7659 \\
+ & Standard GA & 691.4\% & 0\% & 298.2 & 568609 \\
+ & Hybrid AIS-GA & 37.2\% & 0\% & 249.9 & 482923 \\
+ & Hybrid AIS-GA+ & 6.2\% & 47\% & 641.4 & 1193432 \\
+ & GA (equal evals) & 454.3\% & 0\% & -- & 1193432 \\
+\bottomrule
+\end{tabular}

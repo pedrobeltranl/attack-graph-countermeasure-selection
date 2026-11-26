@@ -1,0 +1,706 @@
+{
+  "name": "agcm-lab-large",
+  "services": {
+    "router": {
+      "image": "nixery.dev/shell/nftables/iproute2",
+      "cap_add": [
+        "NET_ADMIN"
+      ],
+      "sysctls": {
+        "net.ipv4.ip_forward": "1",
+        "net.ipv4.conf.all.rp_filter": "0",
+        "net.ipv4.conf.default.rp_filter": "0"
+      },
+      "networks": {
+        "lab": {
+          "ipv4_address": "10.66.0.254"
+        }
+      },
+      "configs": [
+        {
+          "source": "lab_ruleset",
+          "target": "/etc/nftables.conf"
+        }
+      ],
+      "entrypoint": [
+        "/sbin/sh",
+        "-c",
+        "/sbin/nft -f /etc/nftables.conf && exec /sbin/sleep infinity"
+      ],
+      "labels": {
+        "lab.role": "router"
+      }
+    },
+    "adversary-agent": {
+      "image": "instrumentisto/nmap:latest",
+      "entrypoint": [
+        "sleep",
+        "infinity"
+      ],
+      "networks": {
+        "lab": {
+          "ipv4_address": "10.66.1.10"
+        }
+      },
+      "labels": {
+        "lab.role": "adversary-agent",
+        "lab.zone": "internet"
+      }
+    },
+    "adversary-agent-route": {
+      "image": "nixery.dev/shell/nftables/iproute2",
+      "network_mode": "service:adversary-agent",
+      "cap_add": [
+        "NET_ADMIN"
+      ],
+      "restart": "no",
+      "entrypoint": [
+        "sh",
+        "-c",
+        "set -e; set -- $$(ip -o -4 addr show scope global); dev=$${2}; cidr=$${4}; addr=$${cidr%/*}; ip addr del \"$$cidr\" dev \"$$dev\"; ip addr add \"$$addr/24\" dev \"$$dev\"; ip route replace 10.66.0.254/32 dev \"$$dev\"; ip route replace default via 10.66.0.254"
+      ],
+      "labels": {
+        "lab.role": "route-init",
+        "lab.for": "adversary-agent"
+      }
+    },
+    "vpn_gateway-0": {
+      "image": "httpd:2.4.49",
+      "hostname": "vpn_gateway-0",
+      "networks": {
+        "lab": {
+          "ipv4_address": "10.66.2.10"
+        }
+      },
+      "labels": {
+        "lab.role": "vpn_gateway",
+        "lab.zone": "dmz",
+        "lab.gateway": "10.66.0.254"
+      }
+    },
+    "vpn_gateway-0-route": {
+      "image": "nixery.dev/shell/nftables/iproute2",
+      "network_mode": "service:vpn_gateway-0",
+      "cap_add": [
+        "NET_ADMIN"
+      ],
+      "restart": "no",
+      "entrypoint": [
+        "sh",
+        "-c",
+        "set -e; set -- $$(ip -o -4 addr show scope global); dev=$${2}; cidr=$${4}; addr=$${cidr%/*}; ip addr del \"$$cidr\" dev \"$$dev\"; ip addr add \"$$addr/24\" dev \"$$dev\"; ip route replace 10.66.0.254/32 dev \"$$dev\"; ip route replace default via 10.66.0.254"
+      ],
+      "labels": {
+        "lab.role": "route-init",
+        "lab.for": "vpn_gateway-0"
+      }
+    },
+    "web_server-0": {
+      "image": "httpd:2.4.49",
+      "hostname": "web_server-0",
+      "networks": {
+        "lab": {
+          "ipv4_address": "10.66.2.11"
+        }
+      },
+      "labels": {
+        "lab.role": "web_server",
+        "lab.zone": "dmz",
+        "lab.gateway": "10.66.0.254"
+      }
+    },
+    "web_server-0-route": {
+      "image": "nixery.dev/shell/nftables/iproute2",
+      "network_mode": "service:web_server-0",
+      "cap_add": [
+        "NET_ADMIN"
+      ],
+      "restart": "no",
+      "entrypoint": [
+        "sh",
+        "-c",
+        "set -e; set -- $$(ip -o -4 addr show scope global); dev=$${2}; cidr=$${4}; addr=$${cidr%/*}; ip addr del \"$$cidr\" dev \"$$dev\"; ip addr add \"$$addr/24\" dev \"$$dev\"; ip route replace 10.66.0.254/32 dev \"$$dev\"; ip route replace default via 10.66.0.254"
+      ],
+      "labels": {
+        "lab.role": "route-init",
+        "lab.for": "web_server-0"
+      }
+    },
+    "web_server-1": {
+      "image": "httpd:2.4.49",
+      "hostname": "web_server-1",
+      "networks": {
+        "lab": {
+          "ipv4_address": "10.66.2.12"
+        }
+      },
+      "labels": {
+        "lab.role": "web_server",
+        "lab.zone": "dmz",
+        "lab.gateway": "10.66.0.254"
+      }
+    },
+    "web_server-1-route": {
+      "image": "nixery.dev/shell/nftables/iproute2",
+      "network_mode": "service:web_server-1",
+      "cap_add": [
+        "NET_ADMIN"
+      ],
+      "restart": "no",
+      "entrypoint": [
+        "sh",
+        "-c",
+        "set -e; set -- $$(ip -o -4 addr show scope global); dev=$${2}; cidr=$${4}; addr=$${cidr%/*}; ip addr del \"$$cidr\" dev \"$$dev\"; ip addr add \"$$addr/24\" dev \"$$dev\"; ip route replace 10.66.0.254/32 dev \"$$dev\"; ip route replace default via 10.66.0.254"
+      ],
+      "labels": {
+        "lab.role": "route-init",
+        "lab.for": "web_server-1"
+      }
+    },
+    "web_server-2": {
+      "image": "httpd:2.4.49",
+      "hostname": "web_server-2",
+      "networks": {
+        "lab": {
+          "ipv4_address": "10.66.2.13"
+        }
+      },
+      "labels": {
+        "lab.role": "web_server",
+        "lab.zone": "dmz",
+        "lab.gateway": "10.66.0.254"
+      }
+    },
+    "web_server-2-route": {
+      "image": "nixery.dev/shell/nftables/iproute2",
+      "network_mode": "service:web_server-2",
+      "cap_add": [
+        "NET_ADMIN"
+      ],
+      "restart": "no",
+      "entrypoint": [
+        "sh",
+        "-c",
+        "set -e; set -- $$(ip -o -4 addr show scope global); dev=$${2}; cidr=$${4}; addr=$${cidr%/*}; ip addr del \"$$cidr\" dev \"$$dev\"; ip addr add \"$$addr/24\" dev \"$$dev\"; ip route replace 10.66.0.254/32 dev \"$$dev\"; ip route replace default via 10.66.0.254"
+      ],
+      "labels": {
+        "lab.role": "route-init",
+        "lab.for": "web_server-2"
+      }
+    },
+    "mail_server-0": {
+      "image": "httpd:2.4.50",
+      "hostname": "mail_server-0",
+      "networks": {
+        "lab": {
+          "ipv4_address": "10.66.2.14"
+        }
+      },
+      "labels": {
+        "lab.role": "mail_server",
+        "lab.zone": "dmz",
+        "lab.gateway": "10.66.0.254"
+      }
+    },
+    "mail_server-0-route": {
+      "image": "nixery.dev/shell/nftables/iproute2",
+      "network_mode": "service:mail_server-0",
+      "cap_add": [
+        "NET_ADMIN"
+      ],
+      "restart": "no",
+      "entrypoint": [
+        "sh",
+        "-c",
+        "set -e; set -- $$(ip -o -4 addr show scope global); dev=$${2}; cidr=$${4}; addr=$${cidr%/*}; ip addr del \"$$cidr\" dev \"$$dev\"; ip addr add \"$$addr/24\" dev \"$$dev\"; ip route replace 10.66.0.254/32 dev \"$$dev\"; ip route replace default via 10.66.0.254"
+      ],
+      "labels": {
+        "lab.role": "route-init",
+        "lab.for": "mail_server-0"
+      }
+    },
+    "workstation-0": {
+      "image": "linuxserver/openssh-server:latest",
+      "hostname": "workstation-0",
+      "networks": {
+        "lab": {
+          "ipv4_address": "10.66.3.10"
+        }
+      },
+      "labels": {
+        "lab.role": "workstation",
+        "lab.zone": "corp",
+        "lab.gateway": "10.66.0.254"
+      }
+    },
+    "workstation-0-route": {
+      "image": "nixery.dev/shell/nftables/iproute2",
+      "network_mode": "service:workstation-0",
+      "cap_add": [
+        "NET_ADMIN"
+      ],
+      "restart": "no",
+      "entrypoint": [
+        "sh",
+        "-c",
+        "set -e; set -- $$(ip -o -4 addr show scope global); dev=$${2}; cidr=$${4}; addr=$${cidr%/*}; ip addr del \"$$cidr\" dev \"$$dev\"; ip addr add \"$$addr/24\" dev \"$$dev\"; ip route replace 10.66.0.254/32 dev \"$$dev\"; ip route replace default via 10.66.0.254"
+      ],
+      "labels": {
+        "lab.role": "route-init",
+        "lab.for": "workstation-0"
+      }
+    },
+    "workstation-1": {
+      "image": "linuxserver/openssh-server:latest",
+      "hostname": "workstation-1",
+      "networks": {
+        "lab": {
+          "ipv4_address": "10.66.3.11"
+        }
+      },
+      "labels": {
+        "lab.role": "workstation",
+        "lab.zone": "corp",
+        "lab.gateway": "10.66.0.254"
+      }
+    },
+    "workstation-1-route": {
+      "image": "nixery.dev/shell/nftables/iproute2",
+      "network_mode": "service:workstation-1",
+      "cap_add": [
+        "NET_ADMIN"
+      ],
+      "restart": "no",
+      "entrypoint": [
+        "sh",
+        "-c",
+        "set -e; set -- $$(ip -o -4 addr show scope global); dev=$${2}; cidr=$${4}; addr=$${cidr%/*}; ip addr del \"$$cidr\" dev \"$$dev\"; ip addr add \"$$addr/24\" dev \"$$dev\"; ip route replace 10.66.0.254/32 dev \"$$dev\"; ip route replace default via 10.66.0.254"
+      ],
+      "labels": {
+        "lab.role": "route-init",
+        "lab.for": "workstation-1"
+      }
+    },
+    "workstation-2": {
+      "image": "linuxserver/openssh-server:latest",
+      "hostname": "workstation-2",
+      "networks": {
+        "lab": {
+          "ipv4_address": "10.66.3.12"
+        }
+      },
+      "labels": {
+        "lab.role": "workstation",
+        "lab.zone": "corp",
+        "lab.gateway": "10.66.0.254"
+      }
+    },
+    "workstation-2-route": {
+      "image": "nixery.dev/shell/nftables/iproute2",
+      "network_mode": "service:workstation-2",
+      "cap_add": [
+        "NET_ADMIN"
+      ],
+      "restart": "no",
+      "entrypoint": [
+        "sh",
+        "-c",
+        "set -e; set -- $$(ip -o -4 addr show scope global); dev=$${2}; cidr=$${4}; addr=$${cidr%/*}; ip addr del \"$$cidr\" dev \"$$dev\"; ip addr add \"$$addr/24\" dev \"$$dev\"; ip route replace 10.66.0.254/32 dev \"$$dev\"; ip route replace default via 10.66.0.254"
+      ],
+      "labels": {
+        "lab.role": "route-init",
+        "lab.for": "workstation-2"
+      }
+    },
+    "workstation-3": {
+      "image": "linuxserver/openssh-server:latest",
+      "hostname": "workstation-3",
+      "networks": {
+        "lab": {
+          "ipv4_address": "10.66.3.13"
+        }
+      },
+      "labels": {
+        "lab.role": "workstation",
+        "lab.zone": "corp",
+        "lab.gateway": "10.66.0.254"
+      }
+    },
+    "workstation-3-route": {
+      "image": "nixery.dev/shell/nftables/iproute2",
+      "network_mode": "service:workstation-3",
+      "cap_add": [
+        "NET_ADMIN"
+      ],
+      "restart": "no",
+      "entrypoint": [
+        "sh",
+        "-c",
+        "set -e; set -- $$(ip -o -4 addr show scope global); dev=$${2}; cidr=$${4}; addr=$${cidr%/*}; ip addr del \"$$cidr\" dev \"$$dev\"; ip addr add \"$$addr/24\" dev \"$$dev\"; ip route replace 10.66.0.254/32 dev \"$$dev\"; ip route replace default via 10.66.0.254"
+      ],
+      "labels": {
+        "lab.role": "route-init",
+        "lab.for": "workstation-3"
+      }
+    },
+    "workstation-4": {
+      "image": "linuxserver/openssh-server:latest",
+      "hostname": "workstation-4",
+      "networks": {
+        "lab": {
+          "ipv4_address": "10.66.3.14"
+        }
+      },
+      "labels": {
+        "lab.role": "workstation",
+        "lab.zone": "corp",
+        "lab.gateway": "10.66.0.254"
+      }
+    },
+    "workstation-4-route": {
+      "image": "nixery.dev/shell/nftables/iproute2",
+      "network_mode": "service:workstation-4",
+      "cap_add": [
+        "NET_ADMIN"
+      ],
+      "restart": "no",
+      "entrypoint": [
+        "sh",
+        "-c",
+        "set -e; set -- $$(ip -o -4 addr show scope global); dev=$${2}; cidr=$${4}; addr=$${cidr%/*}; ip addr del \"$$cidr\" dev \"$$dev\"; ip addr add \"$$addr/24\" dev \"$$dev\"; ip route replace 10.66.0.254/32 dev \"$$dev\"; ip route replace default via 10.66.0.254"
+      ],
+      "labels": {
+        "lab.role": "route-init",
+        "lab.for": "workstation-4"
+      }
+    },
+    "workstation-5": {
+      "image": "linuxserver/openssh-server:latest",
+      "hostname": "workstation-5",
+      "networks": {
+        "lab": {
+          "ipv4_address": "10.66.3.15"
+        }
+      },
+      "labels": {
+        "lab.role": "workstation",
+        "lab.zone": "corp",
+        "lab.gateway": "10.66.0.254"
+      }
+    },
+    "workstation-5-route": {
+      "image": "nixery.dev/shell/nftables/iproute2",
+      "network_mode": "service:workstation-5",
+      "cap_add": [
+        "NET_ADMIN"
+      ],
+      "restart": "no",
+      "entrypoint": [
+        "sh",
+        "-c",
+        "set -e; set -- $$(ip -o -4 addr show scope global); dev=$${2}; cidr=$${4}; addr=$${cidr%/*}; ip addr del \"$$cidr\" dev \"$$dev\"; ip addr add \"$$addr/24\" dev \"$$dev\"; ip route replace 10.66.0.254/32 dev \"$$dev\"; ip route replace default via 10.66.0.254"
+      ],
+      "labels": {
+        "lab.role": "route-init",
+        "lab.for": "workstation-5"
+      }
+    },
+    "file_server-0": {
+      "image": "vulhub/samba:4.6.3",
+      "hostname": "file_server-0",
+      "networks": {
+        "lab": {
+          "ipv4_address": "10.66.4.10"
+        }
+      },
+      "labels": {
+        "lab.role": "file_server",
+        "lab.zone": "servers",
+        "lab.gateway": "10.66.0.254"
+      }
+    },
+    "file_server-0-route": {
+      "image": "nixery.dev/shell/nftables/iproute2",
+      "network_mode": "service:file_server-0",
+      "cap_add": [
+        "NET_ADMIN"
+      ],
+      "restart": "no",
+      "entrypoint": [
+        "sh",
+        "-c",
+        "set -e; set -- $$(ip -o -4 addr show scope global); dev=$${2}; cidr=$${4}; addr=$${cidr%/*}; ip addr del \"$$cidr\" dev \"$$dev\"; ip addr add \"$$addr/24\" dev \"$$dev\"; ip route replace 10.66.0.254/32 dev \"$$dev\"; ip route replace default via 10.66.0.254"
+      ],
+      "labels": {
+        "lab.role": "route-init",
+        "lab.for": "file_server-0"
+      }
+    },
+    "file_server-1": {
+      "image": "vulhub/samba:4.6.3",
+      "hostname": "file_server-1",
+      "networks": {
+        "lab": {
+          "ipv4_address": "10.66.4.11"
+        }
+      },
+      "labels": {
+        "lab.role": "file_server",
+        "lab.zone": "servers",
+        "lab.gateway": "10.66.0.254"
+      }
+    },
+    "file_server-1-route": {
+      "image": "nixery.dev/shell/nftables/iproute2",
+      "network_mode": "service:file_server-1",
+      "cap_add": [
+        "NET_ADMIN"
+      ],
+      "restart": "no",
+      "entrypoint": [
+        "sh",
+        "-c",
+        "set -e; set -- $$(ip -o -4 addr show scope global); dev=$${2}; cidr=$${4}; addr=$${cidr%/*}; ip addr del \"$$cidr\" dev \"$$dev\"; ip addr add \"$$addr/24\" dev \"$$dev\"; ip route replace 10.66.0.254/32 dev \"$$dev\"; ip route replace default via 10.66.0.254"
+      ],
+      "labels": {
+        "lab.role": "route-init",
+        "lab.for": "file_server-1"
+      }
+    },
+    "app_server-0": {
+      "image": "vulhub/tomcat:8.0",
+      "hostname": "app_server-0",
+      "networks": {
+        "lab": {
+          "ipv4_address": "10.66.4.12"
+        }
+      },
+      "labels": {
+        "lab.role": "app_server",
+        "lab.zone": "servers",
+        "lab.gateway": "10.66.0.254"
+      }
+    },
+    "app_server-0-route": {
+      "image": "nixery.dev/shell/nftables/iproute2",
+      "network_mode": "service:app_server-0",
+      "cap_add": [
+        "NET_ADMIN"
+      ],
+      "restart": "no",
+      "entrypoint": [
+        "sh",
+        "-c",
+        "set -e; set -- $$(ip -o -4 addr show scope global); dev=$${2}; cidr=$${4}; addr=$${cidr%/*}; ip addr del \"$$cidr\" dev \"$$dev\"; ip addr add \"$$addr/24\" dev \"$$dev\"; ip route replace 10.66.0.254/32 dev \"$$dev\"; ip route replace default via 10.66.0.254"
+      ],
+      "labels": {
+        "lab.role": "route-init",
+        "lab.for": "app_server-0"
+      }
+    },
+    "app_server-1": {
+      "image": "vulhub/tomcat:8.0",
+      "hostname": "app_server-1",
+      "networks": {
+        "lab": {
+          "ipv4_address": "10.66.4.13"
+        }
+      },
+      "labels": {
+        "lab.role": "app_server",
+        "lab.zone": "servers",
+        "lab.gateway": "10.66.0.254"
+      }
+    },
+    "app_server-1-route": {
+      "image": "nixery.dev/shell/nftables/iproute2",
+      "network_mode": "service:app_server-1",
+      "cap_add": [
+        "NET_ADMIN"
+      ],
+      "restart": "no",
+      "entrypoint": [
+        "sh",
+        "-c",
+        "set -e; set -- $$(ip -o -4 addr show scope global); dev=$${2}; cidr=$${4}; addr=$${cidr%/*}; ip addr del \"$$cidr\" dev \"$$dev\"; ip addr add \"$$addr/24\" dev \"$$dev\"; ip route replace 10.66.0.254/32 dev \"$$dev\"; ip route replace default via 10.66.0.254"
+      ],
+      "labels": {
+        "lab.role": "route-init",
+        "lab.for": "app_server-1"
+      }
+    },
+    "app_server-2": {
+      "image": "vulhub/tomcat:8.0",
+      "hostname": "app_server-2",
+      "networks": {
+        "lab": {
+          "ipv4_address": "10.66.4.14"
+        }
+      },
+      "labels": {
+        "lab.role": "app_server",
+        "lab.zone": "servers",
+        "lab.gateway": "10.66.0.254"
+      }
+    },
+    "app_server-2-route": {
+      "image": "nixery.dev/shell/nftables/iproute2",
+      "network_mode": "service:app_server-2",
+      "cap_add": [
+        "NET_ADMIN"
+      ],
+      "restart": "no",
+      "entrypoint": [
+        "sh",
+        "-c",
+        "set -e; set -- $$(ip -o -4 addr show scope global); dev=$${2}; cidr=$${4}; addr=$${cidr%/*}; ip addr del \"$$cidr\" dev \"$$dev\"; ip addr add \"$$addr/24\" dev \"$$dev\"; ip route replace 10.66.0.254/32 dev \"$$dev\"; ip route replace default via 10.66.0.254"
+      ],
+      "labels": {
+        "lab.role": "route-init",
+        "lab.for": "app_server-2"
+      }
+    },
+    "database-0": {
+      "image": "vulhub/redis:5.0.7",
+      "hostname": "database-0",
+      "networks": {
+        "lab": {
+          "ipv4_address": "10.66.5.10"
+        }
+      },
+      "labels": {
+        "lab.role": "database",
+        "lab.zone": "data",
+        "lab.gateway": "10.66.0.254"
+      }
+    },
+    "database-0-route": {
+      "image": "nixery.dev/shell/nftables/iproute2",
+      "network_mode": "service:database-0",
+      "cap_add": [
+        "NET_ADMIN"
+      ],
+      "restart": "no",
+      "entrypoint": [
+        "sh",
+        "-c",
+        "set -e; set -- $$(ip -o -4 addr show scope global); dev=$${2}; cidr=$${4}; addr=$${cidr%/*}; ip addr del \"$$cidr\" dev \"$$dev\"; ip addr add \"$$addr/24\" dev \"$$dev\"; ip route replace 10.66.0.254/32 dev \"$$dev\"; ip route replace default via 10.66.0.254"
+      ],
+      "labels": {
+        "lab.role": "route-init",
+        "lab.for": "database-0"
+      }
+    },
+    "database-1": {
+      "image": "vulhub/redis:5.0.7",
+      "hostname": "database-1",
+      "networks": {
+        "lab": {
+          "ipv4_address": "10.66.5.11"
+        }
+      },
+      "labels": {
+        "lab.role": "database",
+        "lab.zone": "data",
+        "lab.gateway": "10.66.0.254"
+      }
+    },
+    "database-1-route": {
+      "image": "nixery.dev/shell/nftables/iproute2",
+      "network_mode": "service:database-1",
+      "cap_add": [
+        "NET_ADMIN"
+      ],
+      "restart": "no",
+      "entrypoint": [
+        "sh",
+        "-c",
+        "set -e; set -- $$(ip -o -4 addr show scope global); dev=$${2}; cidr=$${4}; addr=$${cidr%/*}; ip addr del \"$$cidr\" dev \"$$dev\"; ip addr add \"$$addr/24\" dev \"$$dev\"; ip route replace 10.66.0.254/32 dev \"$$dev\"; ip route replace default via 10.66.0.254"
+      ],
+      "labels": {
+        "lab.role": "route-init",
+        "lab.for": "database-1"
+      }
+    },
+    "management_server-0": {
+      "image": "vulhub/jenkins:2.441",
+      "hostname": "management_server-0",
+      "networks": {
+        "lab": {
+          "ipv4_address": "10.66.6.10"
+        }
+      },
+      "labels": {
+        "lab.role": "management_server",
+        "lab.zone": "mgmt",
+        "lab.gateway": "10.66.0.254"
+      }
+    },
+    "management_server-0-route": {
+      "image": "nixery.dev/shell/nftables/iproute2",
+      "network_mode": "service:management_server-0",
+      "cap_add": [
+        "NET_ADMIN"
+      ],
+      "restart": "no",
+      "entrypoint": [
+        "sh",
+        "-c",
+        "set -e; set -- $$(ip -o -4 addr show scope global); dev=$${2}; cidr=$${4}; addr=$${cidr%/*}; ip addr del \"$$cidr\" dev \"$$dev\"; ip addr add \"$$addr/24\" dev \"$$dev\"; ip route replace 10.66.0.254/32 dev \"$$dev\"; ip route replace default via 10.66.0.254"
+      ],
+      "labels": {
+        "lab.role": "route-init",
+        "lab.for": "management_server-0"
+      }
+    },
+    "management_server-1": {
+      "image": "vulhub/jenkins:2.441",
+      "hostname": "management_server-1",
+      "networks": {
+        "lab": {
+          "ipv4_address": "10.66.6.11"
+        }
+      },
+      "labels": {
+        "lab.role": "management_server",
+        "lab.zone": "mgmt",
+        "lab.gateway": "10.66.0.254"
+      }
+    },
+    "management_server-1-route": {
+      "image": "nixery.dev/shell/nftables/iproute2",
+      "network_mode": "service:management_server-1",
+      "cap_add": [
+        "NET_ADMIN"
+      ],
+      "restart": "no",
+      "entrypoint": [
+        "sh",
+        "-c",
+        "set -e; set -- $$(ip -o -4 addr show scope global); dev=$${2}; cidr=$${4}; addr=$${cidr%/*}; ip addr del \"$$cidr\" dev \"$$dev\"; ip addr add \"$$addr/24\" dev \"$$dev\"; ip route replace 10.66.0.254/32 dev \"$$dev\"; ip route replace default via 10.66.0.254"
+      ],
+      "labels": {
+        "lab.role": "route-init",
+        "lab.for": "management_server-1"
+      }
+    }
+  },
+  "networks": {
+    "lab": {
+      "driver": "bridge",
+      "internal": true,
+      "ipam": {
+        "config": [
+          {
+            "subnet": "10.66.0.0/16"
+          }
+        ]
+      }
+    }
+  },
+  "configs": {
+    "lab_ruleset": {
+      "content": "flush ruleset\ntable inet lab {\n  chain forward {\n    type filter hook forward priority 0; policy drop;\n    ct state established,related accept\n    ip saddr 10.66.1.0/24 ip daddr 10.66.2.0/24 accept  # internet -> dmz\n    ip saddr 10.66.1.0/24 ip daddr 10.66.3.0/24 accept  # internet -> corp\n    ip saddr 10.66.1.0/24 ip daddr 10.66.4.0/24 accept  # internet -> servers\n    ip saddr 10.66.2.0/24 ip daddr 10.66.3.0/24 accept  # dmz -> corp\n    ip saddr 10.66.2.0/24 ip daddr 10.66.4.0/24 accept  # dmz -> servers\n    ip saddr 10.66.3.0/24 ip daddr 10.66.2.0/24 accept  # corp -> dmz\n    ip saddr 10.66.3.0/24 ip daddr 10.66.4.0/24 accept  # corp -> servers\n    ip saddr 10.66.3.0/24 ip daddr 10.66.6.0/24 accept  # corp -> mgmt\n    ip saddr 10.66.4.0/24 ip daddr 10.66.3.0/24 accept  # servers -> corp\n    ip saddr 10.66.4.0/24 ip daddr 10.66.5.0/24 accept  # servers -> data\n    ip saddr 10.66.4.0/24 ip daddr 10.66.6.0/24 accept  # servers -> mgmt\n    ip saddr 10.66.6.0/24 ip daddr 10.66.3.0/24 accept  # mgmt -> corp\n    ip saddr 10.66.6.0/24 ip daddr 10.66.4.0/24 accept  # mgmt -> servers\n    ip saddr 10.66.6.0/24 ip daddr 10.66.5.0/24 accept  # mgmt -> data\n    ip saddr 10.66.6.0/24 ip daddr 10.66.2.0/24 accept  # mgmt -> dmz\n    ip saddr 10.66.5.0/24 ip daddr 10.66.4.0/24 accept  # data -> servers\n  }\n}\n"
+    }
+  }
+}

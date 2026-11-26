@@ -1,0 +1,40 @@
+{"method": "none", "budget_frac": 0.0, "run": 0, "attacker": "standard", "compromised": ["app_server-0", "database-0", "file_server-0", "mail_server-0", "management_server-0", "vpn_gateway-0", "web_server-0"], "detected": false}
+{"method": "none", "budget_frac": 0.0, "run": 1, "attacker": "standard", "compromised": ["app_server-0", "database-0", "file_server-0", "mail_server-0", "management_server-0", "vpn_gateway-0", "web_server-0"], "detected": false}
+{"method": "none", "budget_frac": 0.0, "run": 2, "attacker": "standard", "compromised": ["app_server-0", "database-0", "file_server-0", "mail_server-0", "management_server-0", "vpn_gateway-0", "web_server-0"], "detected": false}
+{"method": "none", "budget_frac": 0.0, "run": 3, "attacker": "standard", "compromised": ["app_server-0", "database-0", "file_server-0", "mail_server-0", "management_server-0", "vpn_gateway-0", "web_server-0"], "detected": false}
+{"method": "none", "budget_frac": 0.0, "run": 4, "attacker": "standard", "compromised": ["app_server-0", "database-0", "file_server-0", "mail_server-0", "management_server-0", "vpn_gateway-0", "web_server-0"], "detected": false}
+{"method": "none", "budget_frac": 0.0, "run": 5, "attacker": "standard", "compromised": ["app_server-0", "database-0", "file_server-0", "mail_server-0", "management_server-0", "vpn_gateway-0", "web_server-0"], "detected": false}
+{"method": "none", "budget_frac": 0.0, "run": 6, "attacker": "standard", "compromised": ["app_server-0", "database-0", "file_server-0", "mail_server-0", "management_server-0", "vpn_gateway-0", "web_server-0"], "detected": false}
+{"method": "none", "budget_frac": 0.0, "run": 7, "attacker": "standard", "compromised": ["app_server-0", "database-0", "file_server-0", "mail_server-0", "management_server-0", "vpn_gateway-0", "web_server-0"], "detected": false}
+{"method": "none", "budget_frac": 0.0, "run": 8, "attacker": "standard", "compromised": ["app_server-0", "database-0", "file_server-0", "mail_server-0", "management_server-0", "vpn_gateway-0", "web_server-0"], "detected": false}
+{"method": "none", "budget_frac": 0.0, "run": 9, "attacker": "standard", "compromised": ["app_server-0", "database-0", "file_server-0", "mail_server-0", "management_server-0", "vpn_gateway-0", "web_server-0"], "detected": false}
+{"method": "ais", "budget_frac": 0.05, "run": 0, "attacker": "standard", "compromised": ["app_server-0", "file_server-0", "mail_server-0", "vpn_gateway-0", "web_server-0"], "detected": false}
+{"method": "ais", "budget_frac": 0.05, "run": 1, "attacker": "standard", "compromised": ["app_server-0", "file_server-0", "mail_server-0", "vpn_gateway-0", "web_server-0"], "detected": false}
+{"method": "ais", "budget_frac": 0.05, "run": 2, "attacker": "standard", "compromised": ["app_server-0", "mail_server-0", "vpn_gateway-0", "web_server-0"], "detected": false}
+{"method": "ais", "budget_frac": 0.05, "run": 3, "attacker": "standard", "compromised": ["app_server-0", "file_server-0", "mail_server-0", "vpn_gateway-0", "web_server-0"], "detected": false}
+{"method": "ais", "budget_frac": 0.05, "run": 4, "attacker": "standard", "compromised": ["app_server-0", "file_server-0", "mail_server-0", "vpn_gateway-0", "web_server-0"], "detected": false}
+{"method": "ais", "budget_frac": 0.05, "run": 5, "attacker": "standard", "compromised": ["app_server-0", "file_server-0", "mail_server-0", "vpn_gateway-0", "web_server-0"], "detected": false}
+{"method": "ais", "budget_frac": 0.05, "run": 6, "attacker": "standard", "compromised": ["app_server-0", "file_server-0", "mail_server-0", "vpn_gateway-0", "web_server-0"], "detected": false}
+{"method": "ais", "budget_frac": 0.05, "run": 7, "attacker": "standard", "compromised": ["app_server-0", "file_server-0", "mail_server-0", "vpn_gateway-0", "web_server-0"], "detected": false}
+{"method": "ais", "budget_frac": 0.05, "run": 8, "attacker": "standard", "compromised": ["app_server-0", "file_server-0", "mail_server-0", "vpn_gateway-0", "web_server-0"], "detected": false}
+{"method": "ais", "budget_frac": 0.05, "run": 9, "attacker": "standard", "compromised": ["app_server-0", "file_server-0", "mail_server-0", "vpn_gateway-0", "web_server-0"], "detected": false}
+{"method": "ais", "budget_frac": 0.1, "run": 0, "attacker": "standard", "compromised": ["vpn_gateway-0", "web_server-0"], "detected": false}
+{"method": "ais", "budget_frac": 0.1, "run": 1, "attacker": "standard", "compromised": ["mail_server-0", "vpn_gateway-0", "web_server-0"], "detected": false}
+{"method": "ais", "budget_frac": 0.1, "run": 2, "attacker": "standard", "compromised": ["mail_server-0", "vpn_gateway-0", "web_server-0"], "detected": false}
+{"method": "ais", "budget_frac": 0.1, "run": 3, "attacker": "standard", "compromised": ["mail_server-0", "vpn_gateway-0", "web_server-0"], "detected": false}
+{"method": "ais", "budget_frac": 0.1, "run": 4, "attacker": "standard", "compromised": ["mail_server-0", "web_server-0"], "detected": false}
+{"method": "ais", "budget_frac": 0.1, "run": 5, "attacker": "standard", "compromised": [], "detected": false}
+{"method": "ais", "budget_frac": 0.1, "run": 6, "attacker": "standard", "compromised": ["mail_server-0", "vpn_gateway-0", "web_server-0"], "detected": false}
+{"method": "ais", "budget_frac": 0.1, "run": 7, "attacker": "standard", "compromised": ["mail_server-0", "vpn_gateway-0", "web_server-0"], "detected": false}
+{"method": "ais", "budget_frac": 0.1, "run": 8, "attacker": "standard", "compromised": ["mail_server-0", "vpn_gateway-0", "web_server-0"], "detected": false}
+{"method": "ais", "budget_frac": 0.1, "run": 9, "attacker": "standard", "compromised": ["mail_server-0", "vpn_gateway-0", "web_server-0"], "detected": false}
+{"method": "ais", "budget_frac": 0.2, "run": 0, "attacker": "standard", "compromised": [], "detected": false}
+{"method": "ais", "budget_frac": 0.2, "run": 1, "attacker": "standard", "compromised": [], "detected": false}
+{"method": "ais", "budget_frac": 0.2, "run": 2, "attacker": "standard", "compromised": [], "detected": false}
+{"method": "ais", "budget_frac": 0.2, "run": 3, "attacker": "standard", "compromised": [], "detected": false}
+{"method": "ais", "budget_frac": 0.2, "run": 4, "attacker": "standard", "compromised": [], "detected": false}
+{"method": "ais", "budget_frac": 0.2, "run": 5, "attacker": "standard", "compromised": [], "detected": false}
+{"method": "ais", "budget_frac": 0.2, "run": 6, "attacker": "standard", "compromised": [], "detected": false}
+{"method": "ais", "budget_frac": 0.2, "run": 7, "attacker": "standard", "compromised": [], "detected": false}
+{"method": "ais", "budget_frac": 0.2, "run": 8, "attacker": "standard", "compromised": [], "detected": false}
+{"method": "ais", "budget_frac": 0.2, "run": 9, "attacker": "standard", "compromised": [], "detected": false}

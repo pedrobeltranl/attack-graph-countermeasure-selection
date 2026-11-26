@@ -1,0 +1,27 @@
+{
+  "approved_by": "",
+  "approval_date": "",
+  "compose_project": "agcm-lab",
+  "levels": [
+    0.05,
+    0.1,
+    0.2
+  ],
+  "methods": [
+    "ais"
+  ],
+  "evals": 2000,
+  "n_clones": 1,
+  "runs_per_plan": 10,
+  "settle_seconds": 10,
+  "hooks": {
+    "scan_cmd": "python -m testbed.hooks.scan --project {project} --lab {lab} --out {out}",
+    "apply_profiles_cmd": "python -m testbed.hooks.profiles --project {project} --lab {lab} --plan {plan}",
+    "emulation_cmd": "python -m testbed.hooks.emulate --project {project} --lab {lab} --method {method} --level {level} --run {run} --out {out}"
+  },
+  "hook_contracts": {
+    "scan_cmd": "Scan the running lab (compose project {project}) and write a CSV with header host,cve to {out}. Hosts are named as in lab.json.",
+    "apply_profiles_cmd": "Apply the host-level profiles listed in the deployment plan {plan} to the running lab (compose project {project}). The router ruleset is applied by the lab itself.",
+    "emulation_cmd": "Run ONE adversary emulation against the running lab (compose project {project}) from the adversary-agent service, with the same adversary profile for every plan, and append one JSON line to {out}: {\"method\": \"{method}\", \"budget_frac\": {level}, \"run\": {run}, \"compromised\": [hosts], \"detected\": bool}."
+  }
+}

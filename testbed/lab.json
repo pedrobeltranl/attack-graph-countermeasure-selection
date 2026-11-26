@@ -1,0 +1,146 @@
+{
+  "name": "agcm-lab-medium",
+  "description": "medium variant of the zoned enterprise lab (same zones/flows, 11 hosts).",
+  "adversary_zone": "internet",
+  "zones": [
+    "internet",
+    "dmz",
+    "corp",
+    "servers",
+    "data",
+    "mgmt"
+  ],
+  "flows": [
+    [
+      "internet",
+      "dmz"
+    ],
+    [
+      "internet",
+      "corp"
+    ],
+    [
+      "internet",
+      "servers"
+    ],
+    [
+      "dmz",
+      "corp"
+    ],
+    [
+      "dmz",
+      "servers"
+    ],
+    [
+      "corp",
+      "dmz"
+    ],
+    [
+      "corp",
+      "servers"
+    ],
+    [
+      "corp",
+      "mgmt"
+    ],
+    [
+      "corp",
+      "corp"
+    ],
+    [
+      "servers",
+      "corp"
+    ],
+    [
+      "servers",
+      "data"
+    ],
+    [
+      "servers",
+      "mgmt"
+    ],
+    [
+      "servers",
+      "servers"
+    ],
+    [
+      "mgmt",
+      "corp"
+    ],
+    [
+      "mgmt",
+      "servers"
+    ],
+    [
+      "mgmt",
+      "data"
+    ],
+    [
+      "mgmt",
+      "dmz"
+    ],
+    [
+      "data",
+      "servers"
+    ]
+  ],
+  "hosts": [
+    {
+      "name": "vpn_gateway-0",
+      "role": "vpn_gateway",
+      "image": "httpd:2.4.49"
+    },
+    {
+      "name": "web_server-0",
+      "role": "web_server",
+      "image": "httpd:2.4.49"
+    },
+    {
+      "name": "mail_server-0",
+      "role": "mail_server",
+      "image": "httpd:2.4.50"
+    },
+    {
+      "name": "workstation-0",
+      "role": "workstation",
+      "image": "linuxserver/openssh-server:latest"
+    },
+    {
+      "name": "workstation-1",
+      "role": "workstation",
+      "image": "linuxserver/openssh-server:latest"
+    },
+    {
+      "name": "workstation-2",
+      "role": "workstation",
+      "image": "linuxserver/openssh-server:latest"
+    },
+    {
+      "name": "workstation-3",
+      "role": "workstation",
+      "image": "linuxserver/openssh-server:latest"
+    },
+    {
+      "name": "file_server-0",
+      "role": "file_server",
+      "image": "vulhub/samba:4.6.3"
+    },
+    {
+      "name": "app_server-0",
+      "role": "app_server",
+      "image": "vulhub/tomcat:8.0"
+    },
+    {
+      "name": "database-0",
+      "role": "database",
+      "image": "vulhub/redis:5.0.7"
+    },
+    {
+      "name": "management_server-0",
+      "role": "management_server",
+      "image": "vulhub/jenkins:2.441"
+    }
+  ],
+  "router_image": "nixery.dev/shell/nftables/iproute2",
+  "adversary_agent_image": "instrumentisto/nmap:latest"
+}

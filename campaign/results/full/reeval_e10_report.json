@@ -1,0 +1,233 @@
+{
+  "perturbed": {
+    "mean": {
+      "Greedy+LS": 1.0681185883333335,
+      "Hybrid AIS-GA+": 1.0386629283333333,
+      "ILS": 1.011812585,
+      "MILP (best-path)": 2.0638553533333335,
+      "Standard GA": 3.039654068333333
+    },
+    "vs_milp": {
+      "Greedy+LS vs MILP (best-path)": {
+        "n": 60,
+        "wins": 59,
+        "ties": 0,
+        "losses": 1,
+        "p": 8.570746990858083e-12,
+        "p_holm": 3.259111588623869e-11
+      },
+      "Hybrid AIS-GA+ vs MILP (best-path)": {
+        "n": 60,
+        "wins": 60,
+        "ties": 0,
+        "losses": 0,
+        "p": 8.147778971559672e-12,
+        "p_holm": 3.259111588623869e-11
+      },
+      "ILS vs MILP (best-path)": {
+        "n": 60,
+        "wins": 60,
+        "ties": 0,
+        "losses": 0,
+        "p": 8.147778971559672e-12,
+        "p_holm": 3.259111588623869e-11
+      },
+      "Standard GA vs MILP (best-path)": {
+        "n": 60,
+        "wins": 4,
+        "ties": 0,
+        "losses": 56,
+        "p": 0.9999999999436171,
+        "p_holm": 0.9999999999436171
+      }
+    },
+    "vs_proposed": {
+      "Hybrid AIS-GA+ vs Greedy+LS": {
+        "n": 60,
+        "wins": 18,
+        "ties": 42,
+        "losses": 0,
+        "p": 9.821836310615567e-05,
+        "p_holm": 0.00019643672621231134
+      },
+      "Hybrid AIS-GA+ vs ILS": {
+        "n": 60,
+        "wins": 6,
+        "ties": 37,
+        "losses": 17,
+        "p": 0.998070237429105,
+        "p_holm": 0.998070237429105
+      },
+      "Hybrid AIS-GA+ vs MILP (best-path)": {
+        "n": 60,
+        "wins": 60,
+        "ties": 0,
+        "losses": 0,
+        "p": 8.147778971559672e-12,
+        "p_holm": 3.259111588623869e-11
+      },
+      "Hybrid AIS-GA+ vs Standard GA": {
+        "n": 60,
+        "wins": 60,
+        "ties": 0,
+        "losses": 0,
+        "p": 8.147778971559672e-12,
+        "p_holm": 3.259111588623869e-11
+      }
+    }
+  },
+  "bounded": {
+    "mean": {
+      "Greedy+LS": 0.0016490000000000003,
+      "Hybrid AIS-GA+": 0.00165265,
+      "ILS": 0.0020737583333333334,
+      "MILP (best-path)": 0.0027035166666666663,
+      "Standard GA": 0.04193329166666667
+    },
+    "vs_milp": {
+      "Greedy+LS vs MILP (best-path)": {
+        "n": 60,
+        "wins": 19,
+        "ties": 19,
+        "losses": 22,
+        "p": 0.8485394770618899,
+        "p_holm": 1.0
+      },
+      "Hybrid AIS-GA+ vs MILP (best-path)": {
+        "n": 60,
+        "wins": 19,
+        "ties": 19,
+        "losses": 22,
+        "p": 0.8295629001909277,
+        "p_holm": 1.0
+      },
+      "ILS vs MILP (best-path)": {
+        "n": 60,
+        "wins": 19,
+        "ties": 19,
+        "losses": 22,
+        "p": 0.8967844488008402,
+        "p_holm": 1.0
+      },
+      "Standard GA vs MILP (best-path)": {
+        "n": 60,
+        "wins": 3,
+        "ties": 0,
+        "losses": 57,
+        "p": 0.9999999999670585,
+        "p_holm": 1.0
+      }
+    },
+    "vs_proposed": {
+      "Hybrid AIS-GA+ vs Greedy+LS": {
+        "n": 60,
+        "wins": 2,
+        "ties": 56,
+        "losses": 2,
+        "p": 0.6424996726559553,
+        "p_holm": 1.0
+      },
+      "Hybrid AIS-GA+ vs ILS": {
+        "n": 60,
+        "wins": 6,
+        "ties": 47,
+        "losses": 7,
+        "p": 0.1393536916248012,
+        "p_holm": 0.41806107487440364
+      },
+      "Hybrid AIS-GA+ vs MILP (best-path)": {
+        "n": 60,
+        "wins": 19,
+        "ties": 19,
+        "losses": 22,
+        "p": 0.8295629001909277,
+        "p_holm": 1.0
+      },
+      "Hybrid AIS-GA+ vs Standard GA": {
+        "n": 60,
+        "wins": 60,
+        "ties": 0,
+        "losses": 0,
+        "p": 8.147778971559672e-12,
+        "p_holm": 3.259111588623869e-11
+      }
+    }
+  },
+  "detection": {
+    "mean": {
+      "Greedy+LS": 0.030960533333333335,
+      "Hybrid AIS-GA+": 0.029687725,
+      "ILS": 0.02304898333333334,
+      "MILP (best-path)": 0.007945683333333333,
+      "Standard GA": 0.13001943333333335
+    },
+    "vs_milp": {
+      "Greedy+LS vs MILP (best-path)": {
+        "n": 60,
+        "wins": 10,
+        "ties": 0,
+        "losses": 50,
+        "p": 0.9999995780092445,
+        "p_holm": 1.0
+      },
+      "Hybrid AIS-GA+ vs MILP (best-path)": {
+        "n": 60,
+        "wins": 10,
+        "ties": 0,
+        "losses": 50,
+        "p": 0.9999992057410404,
+        "p_holm": 1.0
+      },
+      "ILS vs MILP (best-path)": {
+        "n": 60,
+        "wins": 10,
+        "ties": 1,
+        "losses": 49,
+        "p": 0.9999989711679571,
+        "p_holm": 1.0
+      },
+      "Standard GA vs MILP (best-path)": {
+        "n": 60,
+        "wins": 5,
+        "ties": 3,
+        "losses": 52,
+        "p": 0.9999999994888608,
+        "p_holm": 1.0
+      }
+    },
+    "vs_proposed": {
+      "Hybrid AIS-GA+ vs Greedy+LS": {
+        "n": 60,
+        "wins": 12,
+        "ties": 42,
+        "losses": 6,
+        "p": 0.017334981575493222,
+        "p_holm": 0.052004944726479665
+      },
+      "Hybrid AIS-GA+ vs ILS": {
+        "n": 60,
+        "wins": 7,
+        "ties": 39,
+        "losses": 14,
+        "p": 0.9789900254477614,
+        "p_holm": 1.0
+      },
+      "Hybrid AIS-GA+ vs MILP (best-path)": {
+        "n": 60,
+        "wins": 10,
+        "ties": 0,
+        "losses": 50,
+        "p": 0.9999992057410404,
+        "p_holm": 1.0
+      },
+      "Hybrid AIS-GA+ vs Standard GA": {
+        "n": 60,
+        "wins": 43,
+        "ties": 0,
+        "losses": 17,
+        "p": 8.866449067278195e-07,
+        "p_holm": 3.546579626911278e-06
+      }
+    }
+  }
+}

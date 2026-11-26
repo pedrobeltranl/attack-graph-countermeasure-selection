@@ -1,0 +1,149 @@
+{
+  "lab": "agcm-lab-medium",
+  "method": "ais",
+  "budget_frac": 0.2,
+  "cost": 13.6406,
+  "x": [
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    1,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    1,
+    0,
+    1,
+    0,
+    1,
+    1,
+    0,
+    0,
+    0,
+    1,
+    1,
+    0,
+    0,
+    0,
+    0
+  ],
+  "controls": [
+    {
+      "id": "D3-APCA|Detect@servers",
+      "label": "Detect: Application Protocol Command Analysis @ servers",
+      "tactic": "Detect",
+      "cost": 1.1441551070947107,
+      "action": {
+        "kind": "monitor",
+        "zone": "servers",
+        "profile": "D3-APCA|Detect",
+        "d3fend": [
+          "D3-APCA",
+          "D3-CAA",
+          "D3-CSPP",
+          "D3-NTCD",
+          "D3-NTSA",
+          "D3-PHDURA",
+          "D3-PMAD",
+          "D3-RTSD",
+          "D3-UGLPA"
+        ]
+      }
+    },
+    {
+      "id": "D3-ITF|Isolate@dmz",
+      "label": "Isolate: Inbound Traffic Filtering @ dmz",
+      "tactic": "Isolate",
+      "cost": 2.335496832484569,
+      "action": {
+        "kind": "filter",
+        "zone": "dmz",
+        "profile": "D3-ITF|Isolate",
+        "d3fend": [
+          "D3-ITF",
+          "D3-NTF"
+        ]
+      }
+    },
+    {
+      "id": "D3-NTF*@data",
+      "label": "Network Segmentation @ data",
+      "tactic": "Isolate",
+      "cost": 2.0225995873897262,
+      "action": {
+        "kind": "segment",
+        "zone": "data"
+      }
+    },
+    {
+      "id": "D3-NTF*@mgmt",
+      "label": "Network Segmentation @ mgmt",
+      "tactic": "Isolate",
+      "cost": 2.0225995873897262,
+      "action": {
+        "kind": "segment",
+        "zone": "mgmt"
+      }
+    },
+    {
+      "id": "D3-NTF*@servers",
+      "label": "Network Segmentation @ servers",
+      "tactic": "Isolate",
+      "cost": 2.860387767736777,
+      "action": {
+        "kind": "segment",
+        "zone": "servers"
+      }
+    },
+    {
+      "id": "D3-NTF|Isolate@mgmt",
+      "label": "Isolate: Network Traffic Filtering @ mgmt",
+      "tactic": "Isolate",
+      "cost": 1.348399724926484,
+      "action": {
+        "kind": "filter",
+        "zone": "mgmt",
+        "profile": "D3-NTF|Isolate",
+        "d3fend": [
+          "D3-NTF"
+        ]
+      }
+    },
+    {
+      "id": "D3-NTF|Isolate@servers",
+      "label": "Isolate: Network Traffic Filtering @ servers",
+      "tactic": "Isolate",
+      "cost": 1.9069251784911847,
+      "action": {
+        "kind": "filter",
+        "zone": "servers",
+        "profile": "D3-NTF|Isolate",
+        "d3fend": [
+          "D3-NTF"
+        ]
+      }
+    }
+  ],
+  "segmented_zones": [
+    "data",
+    "mgmt",
+    "servers"
+  ],
+  "firewall": "flush ruleset\ntable inet lab {\n  chain forward {\n    type filter hook forward priority 0; policy drop;\n    ct state established,related accept\n    ip saddr 10.66.1.0/24 ip daddr 10.66.2.0/24 accept  # internet -> dmz\n    ip saddr 10.66.1.0/24 ip daddr 10.66.3.0/24 accept  # internet -> corp\n    ip saddr 10.66.2.0/24 ip daddr 10.66.3.0/24 accept  # dmz -> corp\n    ip saddr 10.66.3.0/24 ip daddr 10.66.2.0/24 accept  # corp -> dmz\n    ip saddr 10.66.4.0/24 ip daddr 10.66.3.0/24 accept  # servers -> corp\n    ip saddr 10.66.6.0/24 ip daddr 10.66.3.0/24 accept  # mgmt -> corp\n    ip saddr 10.66.6.0/24 ip daddr 10.66.4.0/24 accept  # mgmt -> servers\n    ip saddr 10.66.6.0/24 ip daddr 10.66.5.0/24 accept  # mgmt -> data\n    ip saddr 10.66.6.0/24 ip daddr 10.66.2.0/24 accept  # mgmt -> dmz\n  }\n}\n",
+  "prediction": {
+    "sim_compromise": 0.13843,
+    "sim_se": 0.0037246225996736904
+  }
+}

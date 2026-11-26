@@ -1,0 +1,12 @@
+{
+  "targets": 1788,
+  "with_duplication": 506,
+  "share_duplication": 0.2829977628635347,
+  "ratio_mean": 1.0477827017822088,
+  "ratio_median": 1.0,
+  "ratio_max": 4.084006377584358,
+  "aggregate_underestimation": 1.0242554872689036,
+  "share_dup_S": 0.3333333333333333,
+  "share_dup_M": 0.3805309734513274,
+  "share_dup_L": 0.24086378737541528
+}

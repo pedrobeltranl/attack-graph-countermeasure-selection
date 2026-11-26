@@ -1,0 +1,65 @@
+{
+  "lab": "agcm-lab-xlarge",
+  "scan": "scan",
+  "scenario": {
+    "lab": "agcm-lab-xlarge",
+    "catalog": "kev",
+    "scan": "scan",
+    "n_hosts": 42,
+    "n_vulns": 28
+  },
+  "levels": [
+    0.05,
+    0.1,
+    0.2
+  ],
+  "evals": 2000,
+  "n_clones": 1,
+  "none": {
+    "sim_compromise": 10.886759999999999,
+    "sim_se": 0.007106354215770558
+  },
+  "targets": {
+    "file_server-0": 0.3,
+    "file_server-1": 0.3,
+    "file_server-2": 0.3,
+    "file_server-3": 0.3,
+    "app_server-0": 0.4,
+    "app_server-1": 0.4,
+    "app_server-2": 0.4,
+    "app_server-3": 0.4,
+    "app_server-4": 0.4,
+    "app_server-5": 0.4,
+    "database-0": 1.0,
+    "database-1": 1.0,
+    "database-2": 1.0,
+    "database-3": 1.0,
+    "management_server-0": 1.0,
+    "management_server-1": 1.0,
+    "management_server-2": 1.0,
+    "management_server-3": 1.0
+  },
+  "plans": [
+    {
+      "method": "ais",
+      "budget_frac": 0.05,
+      "plan": "testbed/runs_cube/xlarge/plans/ais/0.05.json",
+      "sim_compromise": 5.86948,
+      "sim_se": 0.013533781916375038
+    },
+    {
+      "method": "ais",
+      "budget_frac": 0.1,
+      "plan": "testbed/runs_cube/xlarge/plans/ais/0.10.json",
+      "sim_compromise": 3.3597399999999995,
+      "sim_se": 0.013111487834719597
+    },
+    {
+      "method": "ais",
+      "budget_frac": 0.2,
+      "plan": "testbed/runs_cube/xlarge/plans/ais/0.20.json",
+      "sim_compromise": 1.1427700000000003,
+      "sim_se": 0.009669021290182373
+    }
+  ]
+}

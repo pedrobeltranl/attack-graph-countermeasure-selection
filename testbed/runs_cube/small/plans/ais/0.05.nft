@@ -1,0 +1,21 @@
+flush ruleset
+table inet lab {
+  chain forward {
+    type filter hook forward priority 0; policy drop;
+    ct state established,related accept
+    ip saddr 10.66.1.0/24 ip daddr 10.66.2.0/24 accept  # internet -> dmz
+    ip saddr 10.66.1.0/24 ip daddr 10.66.3.0/24 accept  # internet -> corp
+    ip saddr 10.66.1.0/24 ip daddr 10.66.4.0/24 accept  # internet -> servers
+    ip saddr 10.66.2.0/24 ip daddr 10.66.3.0/24 accept  # dmz -> corp
+    ip saddr 10.66.2.0/24 ip daddr 10.66.4.0/24 accept  # dmz -> servers
+    ip saddr 10.66.3.0/24 ip daddr 10.66.2.0/24 accept  # corp -> dmz
+    ip saddr 10.66.3.0/24 ip daddr 10.66.4.0/24 accept  # corp -> servers
+    ip saddr 10.66.4.0/24 ip daddr 10.66.3.0/24 accept  # servers -> corp
+    ip saddr 10.66.4.0/24 ip daddr 10.66.5.0/24 accept  # servers -> data
+    ip saddr 10.66.6.0/24 ip daddr 10.66.3.0/24 accept  # mgmt -> corp
+    ip saddr 10.66.6.0/24 ip daddr 10.66.4.0/24 accept  # mgmt -> servers
+    ip saddr 10.66.6.0/24 ip daddr 10.66.5.0/24 accept  # mgmt -> data
+    ip saddr 10.66.6.0/24 ip daddr 10.66.2.0/24 accept  # mgmt -> dmz
+    ip saddr 10.66.5.0/24 ip daddr 10.66.4.0/24 accept  # data -> servers
+  }
+}

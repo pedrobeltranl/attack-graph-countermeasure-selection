@@ -1,0 +1,39 @@
+{
+  "_comment": "Maps each lab image to the service port the scan and the emulator probe, and the KEV CVEs (present in data/cve_catalog.json) that this exact product/version carries. Images without an entry expose no vulnerable service (the workstations: KEV has no OpenSSH CVE and client-side exploitation is not emulated).",
+  "httpd:2.4.49": {
+    "port": 80,
+    "cves": [
+      "CVE-2021-41773"
+    ]
+  },
+  "httpd:2.4.50": {
+    "port": 80,
+    "cves": [
+      "CVE-2021-42013"
+    ]
+  },
+  "vulhub/samba:4.6.3": {
+    "port": 445,
+    "cves": [
+      "CVE-2017-7494"
+    ]
+  },
+  "vulhub/tomcat:8.0": {
+    "port": 8009,
+    "cves": [
+      "CVE-2020-1938"
+    ]
+  },
+  "vulhub/redis:5.0.7": {
+    "port": 6379,
+    "cves": [
+      "CVE-2022-0543"
+    ]
+  },
+  "vulhub/jenkins:2.441": {
+    "port": 8080,
+    "cves": [
+      "CVE-2024-23897"
+    ]
+  }
+}

@@ -1,0 +1,751 @@
+{
+ "meta": {
+  "retrieved": "2026-10-22",
+  "source": "MITRE D3FEND API"
+ },
+ "mapping": {
+  "T1190": {
+   "D3-ISVA": {
+    "label": "Inbound Session Volume Analysis",
+    "tactic": "Detect",
+    "parent": "Network Traffic Analysis"
+   },
+   "D3-UGLPA": {
+    "label": "User Geolocation Logon Pattern Analysis",
+    "tactic": "Detect",
+    "parent": "User Behavior Analysis"
+   },
+   "D3-NTF": {
+    "label": "Network Traffic Filtering",
+    "tactic": "Isolate",
+    "parent": "Network Isolation"
+   },
+   "D3-PMAD": {
+    "label": "Protocol Metadata Anomaly Detection",
+    "tactic": "Detect",
+    "parent": "Network Traffic Analysis"
+   },
+   "D3-ITF": {
+    "label": "Inbound Traffic Filtering",
+    "tactic": "Isolate",
+    "parent": "Network Traffic Filtering"
+   },
+   "D3-PSEP": {
+    "label": "Process Segment Execution Prevention",
+    "tactic": "Harden",
+    "parent": "Application Hardening"
+   },
+   "D3-CSPP": {
+    "label": "Client-server Payload Profiling",
+    "tactic": "Detect",
+    "parent": "Network Traffic Analysis"
+   },
+   "D3-NTSA": {
+    "label": "Network Traffic Signature Analysis",
+    "tactic": "Detect",
+    "parent": "Network Traffic Analysis"
+   },
+   "D3-DQSA": {
+    "label": "Database Query String Analysis",
+    "tactic": "Detect",
+    "parent": "Process Analysis"
+   },
+   "D3-APCA": {
+    "label": "Application Protocol Command Analysis",
+    "tactic": "Detect",
+    "parent": "Network Traffic Analysis"
+   },
+   "D3-SAOR": {
+    "label": "Segment Address Offset Randomization",
+    "tactic": "Harden",
+    "parent": "Application Hardening"
+   },
+   "D3-NTCD": {
+    "label": "Network Traffic Community Deviation",
+    "tactic": "Detect",
+    "parent": "Network Traffic Analysis"
+   },
+   "D3-RTSD": {
+    "label": "Remote Terminal Session Detection",
+    "tactic": "Detect",
+    "parent": "Network Traffic Analysis"
+   },
+   "D3-PHDURA": {
+    "label": "Per Host Download-Upload Ratio Analysis",
+    "tactic": "Detect",
+    "parent": "Network Traffic Analysis"
+   }
+  },
+  "T1210": {
+   "D3-MBT": {
+    "label": "Memory Boundary Tracking",
+    "tactic": "Detect",
+    "parent": "Operating System Monitoring"
+   },
+   "D3-PCSV": {
+    "label": "Process Code Segment Verification",
+    "tactic": "Detect",
+    "parent": "Process Analysis"
+   },
+   "D3-SSC": {
+    "label": "Shadow Stack Comparisons",
+    "tactic": "Detect",
+    "parent": "Process Analysis"
+   },
+   "D3-CAA": {
+    "label": "Connection Attempt Analysis",
+    "tactic": "Detect",
+    "parent": "Network Traffic Analysis"
+   },
+   "D3-PSEP": {
+    "label": "Process Segment Execution Prevention",
+    "tactic": "Harden",
+    "parent": "Application Hardening"
+   },
+   "D3-SAOR": {
+    "label": "Segment Address Offset Randomization",
+    "tactic": "Harden",
+    "parent": "Application Hardening"
+   },
+   "D3-SFCV": {
+    "label": "Stack Frame Canary Validation",
+    "tactic": "Harden",
+    "parent": "Application Hardening"
+   },
+   "D3-NTF": {
+    "label": "Network Traffic Filtering",
+    "tactic": "Isolate",
+    "parent": "Network Isolation"
+   },
+   "D3-UGLPA": {
+    "label": "User Geolocation Logon Pattern Analysis",
+    "tactic": "Detect",
+    "parent": "User Behavior Analysis"
+   },
+   "D3-PMAD": {
+    "label": "Protocol Metadata Anomaly Detection",
+    "tactic": "Detect",
+    "parent": "Network Traffic Analysis"
+   },
+   "D3-CSPP": {
+    "label": "Client-server Payload Profiling",
+    "tactic": "Detect",
+    "parent": "Network Traffic Analysis"
+   },
+   "D3-PHDURA": {
+    "label": "Per Host Download-Upload Ratio Analysis",
+    "tactic": "Detect",
+    "parent": "Network Traffic Analysis"
+   },
+   "D3-NTSA": {
+    "label": "Network Traffic Signature Analysis",
+    "tactic": "Detect",
+    "parent": "Network Traffic Analysis"
+   },
+   "D3-APCA": {
+    "label": "Application Protocol Command Analysis",
+    "tactic": "Detect",
+    "parent": "Network Traffic Analysis"
+   },
+   "D3-NTCD": {
+    "label": "Network Traffic Community Deviation",
+    "tactic": "Detect",
+    "parent": "Network Traffic Analysis"
+   },
+   "D3-RTSD": {
+    "label": "Remote Terminal Session Detection",
+    "tactic": "Detect",
+    "parent": "Network Traffic Analysis"
+   }
+  },
+  "T1203": {
+   "D3-SSC": {
+    "label": "Shadow Stack Comparisons",
+    "tactic": "Detect",
+    "parent": "Process Analysis"
+   },
+   "D3-MBT": {
+    "label": "Memory Boundary Tracking",
+    "tactic": "Detect",
+    "parent": "Operating System Monitoring"
+   },
+   "D3-PSEP": {
+    "label": "Process Segment Execution Prevention",
+    "tactic": "Harden",
+    "parent": "Application Hardening"
+   },
+   "D3-PCSV": {
+    "label": "Process Code Segment Verification",
+    "tactic": "Detect",
+    "parent": "Process Analysis"
+   },
+   "D3-SAOR": {
+    "label": "Segment Address Offset Randomization",
+    "tactic": "Harden",
+    "parent": "Application Hardening"
+   },
+   "D3-SFCV": {
+    "label": "Stack Frame Canary Validation",
+    "tactic": "Harden",
+    "parent": "Application Hardening"
+   }
+  },
+  "T1566": {
+   "D3-NTF": {
+    "label": "Network Traffic Filtering",
+    "tactic": "Isolate",
+    "parent": "Network Isolation"
+   },
+   "D3-ISVA": {
+    "label": "Inbound Session Volume Analysis",
+    "tactic": "Detect",
+    "parent": "Network Traffic Analysis"
+   },
+   "D3-CF": {
+    "label": "Content Filtering",
+    "tactic": "Isolate",
+    "parent": "Defensive Technique"
+   },
+   "D3-FA": {
+    "label": "File Analysis",
+    "tactic": "Detect",
+    "parent": "Defensive Technique"
+   },
+   "D3-SMRA": {
+    "label": "Sender MTA Reputation Analysis",
+    "tactic": "Detect",
+    "parent": "Message Analysis"
+   },
+   "D3-LFP": {
+    "label": "Local File Permissions",
+    "tactic": "Isolate",
+    "parent": "Access Policy Administration"
+   },
+   "D3-RF": {
+    "label": "Restore File",
+    "tactic": "Restore",
+    "parent": "Restore Object"
+   },
+   "D3-HD": {
+    "label": "Homoglyph Detection",
+    "tactic": "Detect",
+    "parent": "Identifier Analysis"
+   },
+   "D3-RFAM": {
+    "label": "Remote File Access Mediation",
+    "tactic": "Isolate",
+    "parent": "Network Resource Access Mediation"
+   },
+   "D3-CQ": {
+    "label": "Content Quarantine",
+    "tactic": "Isolate",
+    "parent": "Content Filtering"
+   },
+   "D3-PMAD": {
+    "label": "Protocol Metadata Anomaly Detection",
+    "tactic": "Detect",
+    "parent": "Network Traffic Analysis"
+   },
+   "D3-FIM": {
+    "label": "File Integrity Monitoring",
+    "tactic": "Detect",
+    "parent": "Platform Monitoring"
+   },
+   "D3-CM": {
+    "label": "Content Modification",
+    "tactic": "Isolate",
+    "parent": "Content Filtering"
+   },
+   "D3-RE": {
+    "label": "Restore Email",
+    "tactic": "Restore",
+    "parent": "Restore File"
+   },
+   "D3-URA": {
+    "label": "URL Reputation Analysis",
+    "tactic": "Detect",
+    "parent": "Identifier Reputation Analysis"
+   },
+   "D3-CSPP": {
+    "label": "Client-server Payload Profiling",
+    "tactic": "Detect",
+    "parent": "Network Traffic Analysis"
+   },
+   "D3-FE": {
+    "label": "File Encryption",
+    "tactic": "Harden",
+    "parent": "Platform Hardening"
+   },
+   "D3-RTSD": {
+    "label": "Remote Terminal Session Detection",
+    "tactic": "Detect",
+    "parent": "Network Traffic Analysis"
+   },
+   "D3-PHDURA": {
+    "label": "Per Host Download-Upload Ratio Analysis",
+    "tactic": "Detect",
+    "parent": "Network Traffic Analysis"
+   },
+   "D3-DF": {
+    "label": "Decoy File",
+    "tactic": "Deceive",
+    "parent": "Decoy Object"
+   },
+   "D3-FEV": {
+    "label": "File Eviction",
+    "tactic": "Evict",
+    "parent": "Object Eviction"
+   },
+   "D3-IAA": {
+    "label": "Identifier Activity Analysis",
+    "tactic": "Detect",
+    "parent": "Identifier Analysis"
+   },
+   "D3-APCA": {
+    "label": "Application Protocol Command Analysis",
+    "tactic": "Detect",
+    "parent": "Network Traffic Analysis"
+   },
+   "D3-EF": {
+    "label": "Email Filtering",
+    "tactic": "Isolate",
+    "parent": "Inbound Traffic Filtering"
+   },
+   "D3-EFA": {
+    "label": "Emulated File Analysis",
+    "tactic": "Detect",
+    "parent": "File Analysis"
+   },
+   "D3-UA": {
+    "label": "URL Analysis",
+    "tactic": "Detect",
+    "parent": "Identifier Analysis"
+   },
+   "D3-NTSA": {
+    "label": "Network Traffic Signature Analysis",
+    "tactic": "Detect",
+    "parent": "Network Traffic Analysis"
+   },
+   "D3-ER": {
+    "label": "Email Removal",
+    "tactic": "Evict",
+    "parent": "File Eviction"
+   },
+   "D3-UGLPA": {
+    "label": "User Geolocation Logon Pattern Analysis",
+    "tactic": "Detect",
+    "parent": "User Behavior Analysis"
+   },
+   "D3-DA": {
+    "label": "Dynamic Analysis",
+    "tactic": "Detect",
+    "parent": "File Analysis"
+   },
+   "D3-NTCD": {
+    "label": "Network Traffic Community Deviation",
+    "tactic": "Detect",
+    "parent": "Network Traffic Analysis"
+   },
+   "D3-DI": {
+    "label": "Data Inventory",
+    "tactic": "Model",
+    "parent": "Asset Inventory"
+   },
+   "D3-SRA": {
+    "label": "Sender Reputation Analysis",
+    "tactic": "Detect",
+    "parent": "Message Analysis"
+   },
+   "D3-ITF": {
+    "label": "Inbound Traffic Filtering",
+    "tactic": "Isolate",
+    "parent": "Network Traffic Filtering"
+   }
+  },
+  "T1068": {
+   "D3-MBT": {
+    "label": "Memory Boundary Tracking",
+    "tactic": "Detect",
+    "parent": "Operating System Monitoring"
+   },
+   "D3-SAOR": {
+    "label": "Segment Address Offset Randomization",
+    "tactic": "Harden",
+    "parent": "Application Hardening"
+   },
+   "D3-SFCV": {
+    "label": "Stack Frame Canary Validation",
+    "tactic": "Harden",
+    "parent": "Application Hardening"
+   },
+   "D3-SSC": {
+    "label": "Shadow Stack Comparisons",
+    "tactic": "Detect",
+    "parent": "Process Analysis"
+   },
+   "D3-PSEP": {
+    "label": "Process Segment Execution Prevention",
+    "tactic": "Harden",
+    "parent": "Application Hardening"
+   },
+   "D3-PCSV": {
+    "label": "Process Code Segment Verification",
+    "tactic": "Detect",
+    "parent": "Process Analysis"
+   }
+  },
+  "T1003": {
+   "D3-WSAM": {
+    "label": "Web Session Access Mediation",
+    "tactic": "Isolate",
+    "parent": "Network Resource Access Mediation"
+   },
+   "D3-FIM": {
+    "label": "File Integrity Monitoring",
+    "tactic": "Detect",
+    "parent": "Platform Monitoring"
+   },
+   "D3-APCA": {
+    "label": "Application Protocol Command Analysis",
+    "tactic": "Detect",
+    "parent": "Network Traffic Analysis"
+   },
+   "D3-FE": {
+    "label": "File Encryption",
+    "tactic": "Harden",
+    "parent": "Platform Hardening"
+   },
+   "D3-SCF": {
+    "label": "System Call Filtering",
+    "tactic": "Isolate",
+    "parent": "Access Mediation"
+   },
+   "D3-DUC": {
+    "label": "Decoy User Credential",
+    "tactic": "Deceive",
+    "parent": "Decoy Object"
+   },
+   "D3-KBPI": {
+    "label": "Kernel-based Process Isolation",
+    "tactic": "Isolate",
+    "parent": "Execution Isolation"
+   },
+   "D3-CRO": {
+    "label": "Credential Rotation",
+    "tactic": "Harden",
+    "parent": "Credential Hardening"
+   },
+   "D3-MFA": {
+    "label": "Multi-factor Authentication",
+    "tactic": "Harden",
+    "parent": "Agent Authentication"
+   },
+   "D3-CF": {
+    "label": "Content Filtering",
+    "tactic": "Isolate",
+    "parent": "Defensive Technique"
+   },
+   "D3-LFP": {
+    "label": "Local File Permissions",
+    "tactic": "Isolate",
+    "parent": "Access Policy Administration"
+   },
+   "D3-HBPI": {
+    "label": "Hardware-based Process Isolation",
+    "tactic": "Isolate",
+    "parent": "Execution Isolation"
+   },
+   "D3-RFAM": {
+    "label": "Remote File Access Mediation",
+    "tactic": "Isolate",
+    "parent": "Network Resource Access Mediation"
+   },
+   "D3-ABPI": {
+    "label": "Application-based Process Isolation",
+    "tactic": "Isolate",
+    "parent": "Execution Isolation"
+   },
+   "D3-DF": {
+    "label": "Decoy File",
+    "tactic": "Deceive",
+    "parent": "Decoy Object"
+   },
+   "D3-CQ": {
+    "label": "Content Quarantine",
+    "tactic": "Isolate",
+    "parent": "Content Filtering"
+   },
+   "D3-CM": {
+    "label": "Content Modification",
+    "tactic": "Isolate",
+    "parent": "Content Filtering"
+   },
+   "D3-RD": {
+    "label": "Restore Database",
+    "tactic": "Restore",
+    "parent": "Restore Object"
+   },
+   "D3-FEV": {
+    "label": "File Eviction",
+    "tactic": "Evict",
+    "parent": "Object Eviction"
+   },
+   "D3-SFA": {
+    "label": "System File Analysis",
+    "tactic": "Detect",
+    "parent": "Operating System Monitoring"
+   },
+   "D3-ANCI": {
+    "label": "Authentication Cache Invalidation",
+    "tactic": "Evict",
+    "parent": "Credential Eviction"
+   },
+   "D3-NTF": {
+    "label": "Network Traffic Filtering",
+    "tactic": "Isolate",
+    "parent": "Network Isolation"
+   },
+   "D3-DI": {
+    "label": "Data Inventory",
+    "tactic": "Model",
+    "parent": "Asset Inventory"
+   },
+   "D3-PMAD": {
+    "label": "Protocol Metadata Anomaly Detection",
+    "tactic": "Detect",
+    "parent": "Network Traffic Analysis"
+   },
+   "D3-PLA": {
+    "label": "Process Lineage Analysis",
+    "tactic": "Detect",
+    "parent": "Process Spawn Analysis"
+   },
+   "D3-PSA": {
+    "label": "Process Spawn Analysis",
+    "tactic": "Detect",
+    "parent": "Process Analysis"
+   },
+   "D3-HS": {
+    "label": "Host Shutdown",
+    "tactic": "Evict",
+    "parent": "Process Eviction"
+   },
+   "D3-CTS": {
+    "label": "Credential Transmission Scoping",
+    "tactic": "Isolate",
+    "parent": "Access Mediation"
+   },
+   "D3-UGLPA": {
+    "label": "User Geolocation Logon Pattern Analysis",
+    "tactic": "Detect",
+    "parent": "User Behavior Analysis"
+   },
+   "D3-RF": {
+    "label": "Restore File",
+    "tactic": "Restore",
+    "parent": "Restore Object"
+   },
+   "D3-PT": {
+    "label": "Process Termination",
+    "tactic": "Evict",
+    "parent": "Process Eviction"
+   },
+   "D3-CAA": {
+    "label": "Connection Attempt Analysis",
+    "tactic": "Detect",
+    "parent": "Network Traffic Analysis"
+   },
+   "D3-CCSA": {
+    "label": "Credential Compromise Scope Analysis",
+    "tactic": "Detect",
+    "parent": "User Behavior Analysis"
+   },
+   "D3-PS": {
+    "label": "Process Suspension",
+    "tactic": "Evict",
+    "parent": "Process Eviction"
+   },
+   "D3-CH": {
+    "label": "Credential Hardening",
+    "tactic": "Harden",
+    "parent": "Defensive Technique"
+   },
+   "D3-HR": {
+    "label": "Host Reboot",
+    "tactic": "Evict",
+    "parent": "Host Shutdown"
+   },
+   "D3-PSMD": {
+    "label": "Process Self-Modification Detection",
+    "tactic": "Detect",
+    "parent": "Process Analysis"
+   },
+   "D3-NTCD": {
+    "label": "Network Traffic Community Deviation",
+    "tactic": "Detect",
+    "parent": "Network Traffic Analysis"
+   },
+   "D3-ANAA": {
+    "label": "Administrative Network Activity Analysis",
+    "tactic": "Detect",
+    "parent": "Network Traffic Analysis"
+   },
+   "D3-RTSD": {
+    "label": "Remote Terminal Session Detection",
+    "tactic": "Detect",
+    "parent": "Network Traffic Analysis"
+   },
+   "D3-RIC": {
+    "label": "Reissue Credential",
+    "tactic": "Restore",
+    "parent": "Restore Access"
+   },
+   "D3-CR": {
+    "label": "Credential Revocation",
+    "tactic": "Evict",
+    "parent": "Credential Eviction"
+   },
+   "D3-NTSA": {
+    "label": "Network Traffic Signature Analysis",
+    "tactic": "Detect",
+    "parent": "Network Traffic Analysis"
+   },
+   "D3-AEM": {
+    "label": "Application Exception Monitoring",
+    "tactic": "Detect",
+    "parent": "Application Performance Monitoring"
+   },
+   "D3-OPM": {
+    "label": "Operational Process Monitoring",
+    "tactic": "Detect",
+    "parent": "Platform Monitoring"
+   },
+   "D3-PHDURA": {
+    "label": "Per Host Download-Upload Ratio Analysis",
+    "tactic": "Detect",
+    "parent": "Network Traffic Analysis"
+   },
+   "D3-FA": {
+    "label": "File Analysis",
+    "tactic": "Detect",
+    "parent": "Defensive Technique"
+   },
+   "D3-CSPP": {
+    "label": "Client-server Payload Profiling",
+    "tactic": "Detect",
+    "parent": "Network Traffic Analysis"
+   }
+  },
+  "T1021": {
+   "D3-RTSD": {
+    "label": "Remote Terminal Session Detection",
+    "tactic": "Detect",
+    "parent": "Network Traffic Analysis"
+   },
+   "D3-APCA": {
+    "label": "Application Protocol Command Analysis",
+    "tactic": "Detect",
+    "parent": "Network Traffic Analysis"
+   },
+   "D3-NTSA": {
+    "label": "Network Traffic Signature Analysis",
+    "tactic": "Detect",
+    "parent": "Network Traffic Analysis"
+   },
+   "D3-CSPP": {
+    "label": "Client-server Payload Profiling",
+    "tactic": "Detect",
+    "parent": "Network Traffic Analysis"
+   },
+   "D3-NTF": {
+    "label": "Network Traffic Filtering",
+    "tactic": "Isolate",
+    "parent": "Network Isolation"
+   },
+   "D3-PHDURA": {
+    "label": "Per Host Download-Upload Ratio Analysis",
+    "tactic": "Detect",
+    "parent": "Network Traffic Analysis"
+   },
+   "D3-UGLPA": {
+    "label": "User Geolocation Logon Pattern Analysis",
+    "tactic": "Detect",
+    "parent": "User Behavior Analysis"
+   },
+   "D3-ST": {
+    "label": "Session Termination",
+    "tactic": "Evict",
+    "parent": "Process Eviction"
+   },
+   "D3-NTCD": {
+    "label": "Network Traffic Community Deviation",
+    "tactic": "Detect",
+    "parent": "Network Traffic Analysis"
+   },
+   "D3-CAA": {
+    "label": "Connection Attempt Analysis",
+    "tactic": "Detect",
+    "parent": "Network Traffic Analysis"
+   },
+   "D3-PMAD": {
+    "label": "Protocol Metadata Anomaly Detection",
+    "tactic": "Detect",
+    "parent": "Network Traffic Analysis"
+   }
+  },
+  "T1078": {
+   "D3-RUAA": {
+    "label": "Restore User Account Access",
+    "tactic": "Restore",
+    "parent": "Restore Access"
+   },
+   "D3-ULA": {
+    "label": "Unlock Account",
+    "tactic": "Restore",
+    "parent": "Restore User Account Access"
+   },
+   "D3-AM": {
+    "label": "Access Modeling",
+    "tactic": "Model",
+    "parent": "Operational Activity Mapping"
+   },
+   "D3-AL": {
+    "label": "Account Locking",
+    "tactic": "Evict",
+    "parent": "Credential Eviction"
+   },
+   "D3-UAP": {
+    "label": "User Account Permissions",
+    "tactic": "Isolate",
+    "parent": "Access Policy Administration"
+   },
+   "D3-LAM": {
+    "label": "Local Account Monitoring",
+    "tactic": "Detect",
+    "parent": "User Behavior Analysis"
+   },
+   "D3-AA": {
+    "label": "Agent Authentication",
+    "tactic": "Harden",
+    "parent": "Defensive Technique"
+   },
+   "D3-CDP": {
+    "label": "Change Default Password",
+    "tactic": "Harden",
+    "parent": "Strong Password Policy"
+   },
+   "D3-DAM": {
+    "label": "Domain Account Monitoring",
+    "tactic": "Detect",
+    "parent": "User Behavior Analysis"
+   }
+  },
+  "T1133": {
+   "D3-ST": {
+    "label": "Session Termination",
+    "tactic": "Evict",
+    "parent": "Process Eviction"
+   }
+  }
+ }
+}

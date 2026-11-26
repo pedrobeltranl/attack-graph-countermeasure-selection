@@ -1,0 +1,44 @@
+AIS-GA+ real-environment validation (mean hosts compromised; lower is better)
+
+topology  attacker    budget    none    AIS  reduction  detect
+--------------------------------------------------------------
+small     aggressive  0.05      6.90   6.00      13.0%     80%
+small     aggressive  0.10      6.90   3.00      56.5%      0%
+small     aggressive  0.20      6.90   0.00     100.0%      0%
+small     standard    0.05      7.00   5.90      15.7%     60%
+small     standard    0.10      7.00   2.50      64.3%      0%
+small     standard    0.20      7.00   0.00     100.0%      0%
+small     stealthy    0.05      6.70   5.00      25.4%     60%
+small     stealthy    0.10      6.70   2.80      58.2%      0%
+small     stealthy    0.20      6.70   0.00     100.0%      0%
+medium    aggressive  0.05      6.90   5.00      27.5%      0%
+medium    aggressive  0.10      6.90   3.00      56.5%      0%
+medium    aggressive  0.20      6.90   0.00     100.0%      0%
+medium    standard    0.05      7.00   4.90      30.0%      0%
+medium    standard    0.10      7.00   2.50      64.3%      0%
+medium    standard    0.20      7.00   0.00     100.0%      0%
+medium    stealthy    0.05      6.70   4.60      31.3%      0%
+medium    stealthy    0.10      6.70   2.80      58.2%      0%
+medium    stealthy    0.20      6.70   0.00     100.0%      0%
+large     aggressive  0.05     14.00   9.90      29.3%      0%
+large     aggressive  0.10     14.00   5.00      64.3%      0%
+large     aggressive  0.20     14.00   5.00      64.3%      0%
+large     standard    0.05     13.80   9.80      29.0%      0%
+large     standard    0.10     13.80   4.80      65.2%      0%
+large     standard    0.20     13.80   4.80      65.2%      0%
+large     stealthy    0.05     13.80   9.80      29.0%      0%
+large     stealthy    0.10     13.80   4.60      66.7%      0%
+large     stealthy    0.20     13.80   4.90      64.5%      0%
+xlarge    aggressive  0.05     28.00  20.00      28.6%      0%
+xlarge    aggressive  0.10     28.00  10.00      64.3%      0%
+xlarge    aggressive  0.20     28.00  10.00      64.3%      0%
+xlarge    standard    0.05     27.60  20.00      27.5%      0%
+xlarge    standard    0.10     27.60  10.00      63.8%      0%
+xlarge    standard    0.20     27.60  10.00      63.8%      0%
+xlarge    stealthy    0.05     27.80  19.70      29.1%      0%
+xlarge    stealthy    0.10     27.80   9.50      65.8%      0%
+xlarge    stealthy    0.20     27.80   9.60      65.5%      0%
+
+(none = no defence baseline; reduction = how much AIS-GA+'s deployed plan
+ cuts real compromise; detect = share of runs where the attacker tripped
+ a monitored host.)
