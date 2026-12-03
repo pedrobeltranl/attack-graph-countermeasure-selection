@@ -1,0 +1,491 @@
+{
+  "instances": 60,
+  "spearman_mean": 0.9949464485262371,
+  "spearman_min": 0.9723631275144305,
+  "same_best_share": 0.9833333333333333,
+  "discordant_pairs_mean": 0.01596020713926468,
+  "discordant_pairs_max": 0.0468557336621455,
+  "max_rel_gap_median": 0.290949850548702,
+  "rows": [
+    {
+      "instance_id": "kind=real|size=L|seed=950|budget_frac=0.08|profile=sampled|deploy=zone|n_pre=6|n_exc=4",
+      "n_portfolios": 41,
+      "spearman": 0.9961598882876593,
+      "same_best": true,
+      "discordant_pairs": 0.014906832298136646,
+      "max_rel_gap": 0.24584828934470324
+    },
+    {
+      "instance_id": "kind=real|size=L|seed=950|budget_frac=0.15|profile=sampled|deploy=zone|n_pre=6|n_exc=4",
+      "n_portfolios": 41,
+      "spearman": 0.9966797728265618,
+      "same_best": true,
+      "discordant_pairs": 0.014906832298136646,
+      "max_rel_gap": 0.35194847824503955
+    },
+    {
+      "instance_id": "kind=real|size=L|seed=951|budget_frac=0.08|profile=sampled|deploy=zone|n_pre=6|n_exc=4",
+      "n_portfolios": 41,
+      "spearman": 0.998776758409786,
+      "same_best": true,
+      "discordant_pairs": 0.007453416149068323,
+      "max_rel_gap": 0.3841681780853457
+    },
+    {
+      "instance_id": "kind=real|size=L|seed=951|budget_frac=0.15|profile=sampled|deploy=zone|n_pre=6|n_exc=4",
+      "n_portfolios": 41,
+      "spearman": 0.9975490196078433,
+      "same_best": true,
+      "discordant_pairs": 0.012515644555694618,
+      "max_rel_gap": 0.41025670183894275
+    },
+    {
+      "instance_id": "kind=real|size=L|seed=952|budget_frac=0.08|profile=sampled|deploy=zone|n_pre=6|n_exc=4",
+      "n_portfolios": 41,
+      "spearman": 0.998081785683146,
+      "same_best": true,
+      "discordant_pairs": 0.00984009840098401,
+      "max_rel_gap": 0.2822077890359652
+    },
+    {
+      "instance_id": "kind=real|size=L|seed=952|budget_frac=0.15|profile=sampled|deploy=zone|n_pre=6|n_exc=4",
+      "n_portfolios": 41,
+      "spearman": 0.9980822873082285,
+      "same_best": true,
+      "discordant_pairs": 0.0085995085995086,
+      "max_rel_gap": 0.16144358555304844
+    },
+    {
+      "instance_id": "kind=real|size=L|seed=953|budget_frac=0.08|profile=sampled|deploy=zone|n_pre=6|n_exc=4",
+      "n_portfolios": 41,
+      "spearman": 0.9943967781474347,
+      "same_best": true,
+      "discordant_pairs": 0.01756587202007528,
+      "max_rel_gap": 0.15068489290795442
+    },
+    {
+      "instance_id": "kind=real|size=L|seed=953|budget_frac=0.15|profile=sampled|deploy=zone|n_pre=6|n_exc=4",
+      "n_portfolios": 41,
+      "spearman": 0.9996498599439777,
+      "same_best": true,
+      "discordant_pairs": 0.0025031289111389237,
+      "max_rel_gap": 0.1831685171044174
+    },
+    {
+      "instance_id": "kind=real|size=L|seed=954|budget_frac=0.08|profile=sampled|deploy=zone|n_pre=6|n_exc=4",
+      "n_portfolios": 41,
+      "spearman": 0.9884443666287318,
+      "same_best": true,
+      "discordant_pairs": 0.03007518796992481,
+      "max_rel_gap": 0.24846537052948614
+    },
+    {
+      "instance_id": "kind=real|size=L|seed=954|budget_frac=0.15|profile=sampled|deploy=zone|n_pre=6|n_exc=4",
+      "n_portfolios": 41,
+      "spearman": 0.9975490196078433,
+      "same_best": true,
+      "discordant_pairs": 0.011264080100125156,
+      "max_rel_gap": 0.2744070880004549
+    },
+    {
+      "instance_id": "kind=real|size=L|seed=955|budget_frac=0.08|profile=sampled|deploy=zone|n_pre=6|n_exc=4",
+      "n_portfolios": 41,
+      "spearman": 0.9947566197675435,
+      "same_best": true,
+      "discordant_pairs": 0.0224159402241594,
+      "max_rel_gap": 0.18219743904494795
+    },
+    {
+      "instance_id": "kind=real|size=L|seed=955|budget_frac=0.15|profile=sampled|deploy=zone|n_pre=6|n_exc=4",
+      "n_portfolios": 41,
+      "spearman": 0.9975579975579975,
+      "same_best": true,
+      "discordant_pairs": 0.012330456226880395,
+      "max_rel_gap": 0.3016045018457059
+    },
+    {
+      "instance_id": "kind=real|size=L|seed=956|budget_frac=0.08|profile=sampled|deploy=zone|n_pre=6|n_exc=4",
+      "n_portfolios": 41,
+      "spearman": 0.9914462773850048,
+      "same_best": true,
+      "discordant_pairs": 0.024783147459727387,
+      "max_rel_gap": 0.25350482008149794
+    },
+    {
+      "instance_id": "kind=real|size=L|seed=956|budget_frac=0.15|profile=sampled|deploy=zone|n_pre=6|n_exc=4",
+      "n_portfolios": 41,
+      "spearman": 0.9986049350422879,
+      "same_best": true,
+      "discordant_pairs": 0.007380073800738007,
+      "max_rel_gap": 0.3891135886299821
+    },
+    {
+      "instance_id": "kind=real|size=L|seed=957|budget_frac=0.08|profile=sampled|deploy=zone|n_pre=6|n_exc=4",
+      "n_portfolios": 41,
+      "spearman": 0.9881315996160223,
+      "same_best": true,
+      "discordant_pairs": 0.030902348578491966,
+      "max_rel_gap": 0.25008732665810784
+    },
+    {
+      "instance_id": "kind=real|size=L|seed=957|budget_frac=0.15|profile=sampled|deploy=zone|n_pre=6|n_exc=4",
+      "n_portfolios": 41,
+      "spearman": 0.9963369963369964,
+      "same_best": true,
+      "discordant_pairs": 0.016029593094944512,
+      "max_rel_gap": 0.35319513314245965
+    },
+    {
+      "instance_id": "kind=real|size=L|seed=958|budget_frac=0.08|profile=sampled|deploy=zone|n_pre=6|n_exc=4",
+      "n_portfolios": 41,
+      "spearman": 0.992821500481485,
+      "same_best": true,
+      "discordant_pairs": 0.017543859649122806,
+      "max_rel_gap": 0.512628968691725
+    },
+    {
+      "instance_id": "kind=real|size=L|seed=958|budget_frac=0.15|profile=sampled|deploy=zone|n_pre=6|n_exc=4",
+      "n_portfolios": 41,
+      "spearman": 0.9966736694677872,
+      "same_best": true,
+      "discordant_pairs": 0.015018773466833541,
+      "max_rel_gap": 0.37100135310570087
+    },
+    {
+      "instance_id": "kind=real|size=L|seed=959|budget_frac=0.08|profile=sampled|deploy=zone|n_pre=6|n_exc=4",
+      "n_portfolios": 41,
+      "spearman": 0.9979031976236239,
+      "same_best": true,
+      "discordant_pairs": 0.009987515605493134,
+      "max_rel_gap": 0.452580810906906
+    },
+    {
+      "instance_id": "kind=real|size=L|seed=959|budget_frac=0.15|profile=sampled|deploy=zone|n_pre=6|n_exc=4",
+      "n_portfolios": 41,
+      "spearman": 0.9958137100994242,
+      "same_best": true,
+      "discordant_pairs": 0.018495684340320593,
+      "max_rel_gap": 0.6861959919936074
+    },
+    {
+      "instance_id": "kind=real|size=L|seed=960|budget_frac=0.08|profile=sampled|deploy=zone|n_pre=6|n_exc=4",
+      "n_portfolios": 41,
+      "spearman": 0.9961548544961987,
+      "same_best": true,
+      "discordant_pairs": 0.014943960149439602,
+      "max_rel_gap": 0.3619654236914483
+    },
+    {
+      "instance_id": "kind=real|size=L|seed=960|budget_frac=0.15|profile=sampled|deploy=zone|n_pre=6|n_exc=4",
+      "n_portfolios": 41,
+      "spearman": 0.9996511425082852,
+      "same_best": true,
+      "discordant_pairs": 0.002466091245376079,
+      "max_rel_gap": 0.44867824494725855
+    },
+    {
+      "instance_id": "kind=real|size=L|seed=961|budget_frac=0.08|profile=sampled|deploy=zone|n_pre=6|n_exc=4",
+      "n_portfolios": 41,
+      "spearman": 0.9910596897186431,
+      "same_best": true,
+      "discordant_pairs": 0.019011406844106463,
+      "max_rel_gap": 0.0985501833667979
+    },
+    {
+      "instance_id": "kind=real|size=L|seed=961|budget_frac=0.15|profile=sampled|deploy=zone|n_pre=6|n_exc=4",
+      "n_portfolios": 41,
+      "spearman": 0.9992997198879553,
+      "same_best": true,
+      "discordant_pairs": 0.0037546933667083854,
+      "max_rel_gap": 0.1503950930411193
+    },
+    {
+      "instance_id": "kind=real|size=L|seed=962|budget_frac=0.08|profile=sampled|deploy=zone|n_pre=6|n_exc=4",
+      "n_portfolios": 41,
+      "spearman": 0.997898791805288,
+      "same_best": true,
+      "discordant_pairs": 0.00878293601003764,
+      "max_rel_gap": 0.15789504000548973
+    },
+    {
+      "instance_id": "kind=real|size=L|seed=962|budget_frac=0.15|profile=sampled|deploy=zone|n_pre=6|n_exc=4",
+      "n_portfolios": 41,
+      "spearman": 0.998427260812582,
+      "same_best": true,
+      "discordant_pairs": 0.008695652173913044,
+      "max_rel_gap": 0.1879899830957343
+    },
+    {
+      "instance_id": "kind=real|size=L|seed=963|budget_frac=0.08|profile=sampled|deploy=zone|n_pre=6|n_exc=4",
+      "n_portfolios": 41,
+      "spearman": 0.996853146853147,
+      "same_best": true,
+      "discordant_pairs": 0.012484394506866416,
+      "max_rel_gap": 0.22005184949543913
+    },
+    {
+      "instance_id": "kind=real|size=L|seed=963|budget_frac=0.15|profile=sampled|deploy=zone|n_pre=6|n_exc=4",
+      "n_portfolios": 41,
+      "spearman": 0.9982492997198881,
+      "same_best": true,
+      "discordant_pairs": 0.008760951188986232,
+      "max_rel_gap": 0.2126914893076027
+    },
+    {
+      "instance_id": "kind=real|size=L|seed=964|budget_frac=0.08|profile=sampled|deploy=zone|n_pre=6|n_exc=4",
+      "n_portfolios": 41,
+      "spearman": 0.9982523593149248,
+      "same_best": true,
+      "discordant_pairs": 0.008706467661691543,
+      "max_rel_gap": 0.21883496174174116
+    },
+    {
+      "instance_id": "kind=real|size=L|seed=964|budget_frac=0.15|profile=sampled|deploy=zone|n_pre=6|n_exc=4",
+      "n_portfolios": 41,
+      "spearman": 0.9971988795518208,
+      "same_best": true,
+      "discordant_pairs": 0.01376720901126408,
+      "max_rel_gap": 0.3127448233412784
+    },
+    {
+      "instance_id": "kind=real|size=M|seed=950|budget_frac=0.08|profile=sampled|deploy=zone|n_pre=6|n_exc=4",
+      "n_portfolios": 41,
+      "spearman": 0.9792429792429791,
+      "same_best": true,
+      "discordant_pairs": 0.0468557336621455,
+      "max_rel_gap": 0.6401668782127624
+    },
+    {
+      "instance_id": "kind=real|size=M|seed=950|budget_frac=0.15|profile=sampled|deploy=zone|n_pre=6|n_exc=4",
+      "n_portfolios": 41,
+      "spearman": 0.9938837920489297,
+      "same_best": true,
+      "discordant_pairs": 0.01987577639751553,
+      "max_rel_gap": 0.6927711209588118
+    },
+    {
+      "instance_id": "kind=real|size=M|seed=951|budget_frac=0.08|profile=sampled|deploy=zone|n_pre=6|n_exc=4",
+      "n_portfolios": 41,
+      "spearman": 0.9954473822447906,
+      "same_best": true,
+      "discordant_pairs": 0.01631116687578419,
+      "max_rel_gap": 0.1442491127256462
+    },
+    {
+      "instance_id": "kind=real|size=M|seed=951|budget_frac=0.15|profile=sampled|deploy=zone|n_pre=6|n_exc=4",
+      "n_portfolios": 41,
+      "spearman": 0.9973787680209698,
+      "same_best": true,
+      "discordant_pairs": 0.011180124223602485,
+      "max_rel_gap": 0.2022527676796533
+    },
+    {
+      "instance_id": "kind=real|size=M|seed=952|budget_frac=0.08|profile=sampled|deploy=zone|n_pre=6|n_exc=4",
+      "n_portfolios": 41,
+      "spearman": 0.9723631275144305,
+      "same_best": true,
+      "discordant_pairs": 0.03909205548549811,
+      "max_rel_gap": 0.2082578840131132
+    },
+    {
+      "instance_id": "kind=real|size=M|seed=952|budget_frac=0.15|profile=sampled|deploy=zone|n_pre=6|n_exc=4",
+      "n_portfolios": 41,
+      "spearman": 0.9980775952464173,
+      "same_best": true,
+      "discordant_pairs": 0.009950248756218905,
+      "max_rel_gap": 0.2497556906013219
+    },
+    {
+      "instance_id": "kind=real|size=M|seed=953|budget_frac=0.08|profile=sampled|deploy=zone|n_pre=6|n_exc=4",
+      "n_portfolios": 41,
+      "spearman": 0.9803921568627452,
+      "same_best": false,
+      "discordant_pairs": 0.04005006257822278,
+      "max_rel_gap": 2.0936763782609193
+    },
+    {
+      "instance_id": "kind=real|size=M|seed=953|budget_frac=0.15|profile=sampled|deploy=zone|n_pre=6|n_exc=4",
+      "n_portfolios": 41,
+      "spearman": 0.985878661087866,
+      "same_best": true,
+      "discordant_pairs": 0.038083538083538086,
+      "max_rel_gap": 3.256935540464243
+    },
+    {
+      "instance_id": "kind=real|size=M|seed=954|budget_frac=0.08|profile=sampled|deploy=zone|n_pre=6|n_exc=4",
+      "n_portfolios": 41,
+      "spearman": 0.9959730368554672,
+      "same_best": true,
+      "discordant_pairs": 0.015037593984962405,
+      "max_rel_gap": 0.22208614832831275
+    },
+    {
+      "instance_id": "kind=real|size=M|seed=954|budget_frac=0.15|profile=sampled|deploy=zone|n_pre=6|n_exc=4",
+      "n_portfolios": 41,
+      "spearman": 0.9958137100994242,
+      "same_best": true,
+      "discordant_pairs": 0.018495684340320593,
+      "max_rel_gap": 0.359143507208525
+    },
+    {
+      "instance_id": "kind=real|size=M|seed=955|budget_frac=0.08|profile=sampled|deploy=zone|n_pre=6|n_exc=4",
+      "n_portfolios": 41,
+      "spearman": 0.9989482909728308,
+      "same_best": true,
+      "discordant_pairs": 0.005063291139240506,
+      "max_rel_gap": 0.18426229822046658
+    },
+    {
+      "instance_id": "kind=real|size=M|seed=955|budget_frac=0.15|profile=sampled|deploy=zone|n_pre=6|n_exc=4",
+      "n_portfolios": 41,
+      "spearman": 0.9993026499302649,
+      "same_best": true,
+      "discordant_pairs": 0.004914004914004914,
+      "max_rel_gap": 0.4037013340633217
+    },
+    {
+      "instance_id": "kind=real|size=M|seed=956|budget_frac=0.08|profile=sampled|deploy=zone|n_pre=6|n_exc=4",
+      "n_portfolios": 41,
+      "spearman": 0.990580026166594,
+      "same_best": true,
+      "discordant_pairs": 0.024691358024691357,
+      "max_rel_gap": 0.5098902813709087
+    },
+    {
+      "instance_id": "kind=real|size=M|seed=956|budget_frac=0.15|profile=sampled|deploy=zone|n_pre=6|n_exc=4",
+      "n_portfolios": 41,
+      "spearman": 0.9970370370370369,
+      "same_best": true,
+      "discordant_pairs": 0.012254901960784314,
+      "max_rel_gap": 0.6106717522232048
+    },
+    {
+      "instance_id": "kind=real|size=M|seed=957|budget_frac=0.08|profile=sampled|deploy=zone|n_pre=6|n_exc=4",
+      "n_portfolios": 41,
+      "spearman": 0.9952731092436975,
+      "same_best": true,
+      "discordant_pairs": 0.015018773466833541,
+      "max_rel_gap": 0.20020930772792123
+    },
+    {
+      "instance_id": "kind=real|size=M|seed=957|budget_frac=0.15|profile=sampled|deploy=zone|n_pre=6|n_exc=4",
+      "n_portfolios": 41,
+      "spearman": 0.9975535168195718,
+      "same_best": true,
+      "discordant_pairs": 0.012422360248447204,
+      "max_rel_gap": 0.1768733971502602
+    },
+    {
+      "instance_id": "kind=real|size=M|seed=958|budget_frac=0.08|profile=sampled|deploy=zone|n_pre=6|n_exc=4",
+      "n_portfolios": 41,
+      "spearman": 0.9963379544860058,
+      "same_best": true,
+      "discordant_pairs": 0.014760147601476014,
+      "max_rel_gap": 0.33255552070611555
+    },
+    {
+      "instance_id": "kind=real|size=M|seed=958|budget_frac=0.15|profile=sampled|deploy=zone|n_pre=6|n_exc=4",
+      "n_portfolios": 41,
+      "spearman": 0.997373949579832,
+      "same_best": true,
+      "discordant_pairs": 0.012515644555694618,
+      "max_rel_gap": 0.3220643675054031
+    },
+    {
+      "instance_id": "kind=real|size=M|seed=959|budget_frac=0.08|profile=sampled|deploy=zone|n_pre=6|n_exc=4",
+      "n_portfolios": 41,
+      "spearman": 0.9992983687072445,
+      "same_best": true,
+      "discordant_pairs": 0.0038119440914866584,
+      "max_rel_gap": 0.4464772217208257
+    },
+    {
+      "instance_id": "kind=real|size=M|seed=959|budget_frac=0.15|profile=sampled|deploy=zone|n_pre=6|n_exc=4",
+      "n_portfolios": 41,
+      "spearman": 0.9989533362407326,
+      "same_best": true,
+      "discordant_pairs": 0.0049382716049382715,
+      "max_rel_gap": 0.2835030645143209
+    },
+    {
+      "instance_id": "kind=real|size=M|seed=960|budget_frac=0.08|profile=sampled|deploy=zone|n_pre=6|n_exc=4",
+      "n_portfolios": 41,
+      "spearman": 0.9865619546247819,
+      "same_best": true,
+      "discordant_pairs": 0.02977667493796526,
+      "max_rel_gap": 0.4832450983016092
+    },
+    {
+      "instance_id": "kind=real|size=M|seed=960|budget_frac=0.15|profile=sampled|deploy=zone|n_pre=6|n_exc=4",
+      "n_portfolios": 41,
+      "spearman": 0.9938949938949939,
+      "same_best": true,
+      "discordant_pairs": 0.02342786683107275,
+      "max_rel_gap": 0.4830989377646842
+    },
+    {
+      "instance_id": "kind=real|size=M|seed=961|budget_frac=0.08|profile=sampled|deploy=zone|n_pre=6|n_exc=4",
+      "n_portfolios": 41,
+      "spearman": 0.9987745098039217,
+      "same_best": true,
+      "discordant_pairs": 0.007509386733416771,
+      "max_rel_gap": 0.1587559974383852
+    },
+    {
+      "instance_id": "kind=real|size=M|seed=961|budget_frac=0.15|profile=sampled|deploy=zone|n_pre=6|n_exc=4",
+      "n_portfolios": 41,
+      "spearman": 0.9940709739297238,
+      "same_best": true,
+      "discordant_pairs": 0.02214022140221402,
+      "max_rel_gap": 0.1737455055148866
+    },
+    {
+      "instance_id": "kind=real|size=M|seed=962|budget_frac=0.08|profile=sampled|deploy=zone|n_pre=6|n_exc=4",
+      "n_portfolios": 41,
+      "spearman": 0.9942226890756302,
+      "same_best": true,
+      "discordant_pairs": 0.01877346683354193,
+      "max_rel_gap": 0.24893763232961444
+    },
+    {
+      "instance_id": "kind=real|size=M|seed=962|budget_frac=0.15|profile=sampled|deploy=zone|n_pre=6|n_exc=4",
+      "n_portfolios": 41,
+      "spearman": 0.9921218487394959,
+      "same_best": true,
+      "discordant_pairs": 0.02252816020025031,
+      "max_rel_gap": 0.6411714170683382
+    },
+    {
+      "instance_id": "kind=real|size=M|seed=963|budget_frac=0.08|profile=sampled|deploy=zone|n_pre=6|n_exc=4",
+      "n_portfolios": 41,
+      "spearman": 0.997196425442439,
+      "same_best": true,
+      "discordant_pairs": 0.012610340479192938,
+      "max_rel_gap": 0.2875713555282582
+    },
+    {
+      "instance_id": "kind=real|size=M|seed=963|budget_frac=0.15|profile=sampled|deploy=zone|n_pre=6|n_exc=4",
+      "n_portfolios": 41,
+      "spearman": 0.998081785683146,
+      "same_best": true,
+      "discordant_pairs": 0.00984009840098401,
+      "max_rel_gap": 0.38032573027469474
+    },
+    {
+      "instance_id": "kind=real|size=M|seed=964|budget_frac=0.08|profile=sampled|deploy=zone|n_pre=6|n_exc=4",
+      "n_portfolios": 41,
+      "spearman": 0.9958052958140348,
+      "same_best": true,
+      "discordant_pairs": 0.0161892901618929,
+      "max_rel_gap": 0.39962884346184124
+    },
+    {
+      "instance_id": "kind=real|size=M|seed=964|budget_frac=0.15|profile=sampled|deploy=zone|n_pre=6|n_exc=4",
+      "n_portfolios": 41,
+      "spearman": 0.9924858016601137,
+      "same_best": true,
+      "discordant_pairs": 0.02360248447204969,
+      "max_rel_gap": 0.2943283455691458
+    }
+  ]
+}

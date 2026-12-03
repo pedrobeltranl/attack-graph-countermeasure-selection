@@ -1,7 +1,8 @@
-# Beyond the Best Path — code and data
+# SHIELDON — code and data
 
-Code, data and raw results for the article *Beyond the Best Path: Why the
-Attacker Model, Not the Solver, Decides Countermeasure Selection*. Every table
+Code, data and raw results for the article *SHIELDON: Selecting countermeasures
+through Hybrid Immune Evolution and Leader–follower Defense Optimization over
+Network attack graphs*. Every table
 and figure of the results section can be regenerated from this folder.
 
 The repository contains:
@@ -45,6 +46,11 @@ experiments/          figures and checks
   segmentation_baseline.py segmentation-only baselines (Section 6.2)
   robustness_summary.py summary of E16-E18 (Sections 6.2-6.4)
   timing_front.py       wall-time measurement of the front strategies
+  front_cohorts.py      Table 9 per budget level, for each front cohort and pooled
+  effort_sweep.py       attacker-effort sweep (5-100% of the steps, Section 6.2)
+  table5_ci.py          95% bootstrap intervals of the certified gaps (Table 5)
+  check_derivation_ranking.py  effect of the double counting on portfolio rankings
+  verify_paper_numbers.py      recomputes the headline numbers and compares them with the article
   validate_detection.py agreement of the vectorized and sequential detection simulators
 testbed/              isolated container testbed (Section 6.5)
   lab*.json             topologies of 8, 11, 20 and 42 hosts
@@ -88,6 +94,10 @@ retrieves a fresh copy, which may lead to slightly different instances.
 | `campaign/results/full/segmentation_baseline.jsonl` | segmentation-only baselines on the E10 instances |
 | `campaign/results/full/derivation_check.json` | double-counting check of Equation 4 |
 | `campaign/results/full/timing_front.jsonl` | wall-time of the front strategies |
+| `campaign/results/full/front_cohorts.json` | Table 9 per cohort (n_c = 10 and n_c = 1) and pooled |
+| `campaign/results/full/effort_sweep.jsonl`, `effort_sweep_summary.json` | E10 portfolios re-scored at 5-100% attacker effort |
+| `campaign/results/full/table5_ci.json` | Table 5 gaps with 95% bootstrap intervals |
+| `campaign/results/full/derivation_ranking.json` | rankings with and without double counting |
 | `campaign/results/full/report.json`, `tables.tex` | output of `campaign.analyze` |
 | `campaign/results/full/testbed_table.txt` | output of `testbed.cube_table` |
 | `testbed/runs_cube/<topology>/` | scan, AIS-GA+ plans, deployments and outcomes per attacker profile |
@@ -116,7 +126,11 @@ retrieves a fresh copy, which may lead to slightly different instances.
 | Warm-started ILS front | E17 (E14 instances) | `experiments.robustness_summary` |
 | Table 10 (strength of the detector) | E15 | `campaign.analyze` |
 | Detection without attenuation | E18 | `experiments.robustness_summary` |
-| Double counting in Equation 4 | - | `experiments.check_derivation` |
+| Double counting in Equation 4 | - | `experiments.check_derivation`, `experiments.check_derivation_ranking` |
+| Attacker-effort sweep | E10 re-scored | `experiments.effort_sweep` |
+| Table 5 confidence intervals | E1, E3, E4 | `experiments.table5_ci` |
+| Table 9 per cohort | E12, E14 | `experiments.front_cohorts` |
+| Check of the headline numbers | all | `experiments.verify_paper_numbers` |
 | Table 11 and Figure 9 (testbed) | testbed | `testbed.cube_table`, `experiments.make_result_figures` |
 
 Table and figure numbers refer to the submitted version of the article.
@@ -134,6 +148,11 @@ python -m testbed.cube_table --runs testbed/runs_cube
 ```
 
 ## Re-running the experiments
+
+Note: the instance identifier does not include the detector scale kappa, so the
+three kappa values of E15 share identifiers. E15 must be run in a single
+invocation; resuming it partially would skip tasks. The analysis scripts group
+E15 by the kappa stored in each record.
 
 Each execution is deterministic given its seed. Development used seeds 0-19;
 every reported result uses seeds from 100 onwards, which were never used
