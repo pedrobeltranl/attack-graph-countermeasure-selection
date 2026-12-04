@@ -5,7 +5,10 @@ Re-scores the E10 portfolios (best-path reference, ILS and AIS-GA+; no
 re-optimization) with the bounded attacker of campaign/reeval.py at several
 effort budgets. The effort unit is the number of attempted steps: the attacker
 picks enabled frontier steps with probability ~ p^3 and stops when it has
-attempted `fraction * |steps|` of them. fraction=0.10 is the bounded attacker
+attempted `fraction * |steps|` of them. Each portfolio is scored on 2,000 runs
+(seed 404, independent of the optimization draws, seed 101), as the other
+re-evaluations under alternative attackers; p-values are one-sided paired
+Wilcoxon tests, Holm-corrected over the five effort levels. fraction=0.10 is the bounded attacker
 already reported; larger fractions approach the persistent attacker.
 
 Each stochastic method is summarised per instance by the median of its runs,
@@ -67,6 +70,7 @@ def summary():
         agg[r["fraction"]][r["instance_id"]][r["method"]].append(r["risk"])
         none[r["fraction"]][r["instance_id"]] = r["none"]
     out = []
+    raw = {}
     print(f"{'effort':>6} {'none':>7} {'MILP':>7} {'ILS':>7} {'AIS':>7} {'red.AIS':>8} {'W/T/L':>9} {'p':>9}")
     for f in sorted(agg):
         per = {i: {m: median(v) for m, v in d.items()} for i, d in agg[f].items()}
@@ -83,6 +87,16 @@ def summary():
               f"{red:8.1%} {w:>3}/{len(ids)-w-lo}/{lo} {p:9.2g}")
         out.append({"fraction": f, "n": len(ids), "none": nn, "mean": m_, "reduction_vs_milp": red,
                     "wtl": [w, len(ids) - w - lo, lo], "p": p})
+        raw[f] = p
+    # Holm correction over the five effort levels (one planned family)
+    order = sorted(raw, key=raw.get)
+    adj, run = {}, 0.0
+    for k, f in enumerate(order):
+        run = max(run, min(1.0, (len(order) - k) * raw[f]))
+        adj[f] = run
+    for r in out:
+        r["p_holm"] = adj[r["fraction"]]
+        print(f"   effort {r['fraction']:.2f}: p_holm = {r['p_holm']:.2g}")
     (RESULTS / "effort_sweep_summary.json").write_text(json.dumps(out, indent=2))
 
 

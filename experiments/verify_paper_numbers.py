@@ -88,6 +88,13 @@ def main():
     for r, rel in zip(fc["pooled"], (-0.004, -0.009, -0.010, -0.032, -0.059, -0.081, -0.179, -0.284)):
         check(f"Table 9 level {r['level']:.2f}: relative difference of means", r["ais"] / r["ils"] - 1, rel, tol=0.006)
 
+    eff = {r["fraction"]: r for r in json.loads((FULL / "effort_sweep_summary.json").read_text())}
+    for f, red, w in ((0.25, 0.72, "44/4/12"), (0.50, 0.86, "60/0/0"), (1.00, 0.51, "60/0/0")):
+        check(f"Section 6.2 effort {f:.2f}: reduction of mean compromise", eff[f]["reduction_vs_milp"], red, tol=0.01)
+        check_eq(f"Section 6.2 effort {f:.2f}: W/T/L", "/".join(map(str, eff[f]["wtl"])), w)
+    check_eq("Section 6.2 effort 0.25: p_holm < 2e-4", eff[0.25]["p_holm"] < 2e-4, True)
+    check_eq("Section 6.2 efforts 0.05/0.10: p_holm = 1", eff[0.05]["p_holm"] == 1.0 and eff[0.10]["p_holm"] == 1.0, True)
+
     der = json.loads((FULL / "derivation_check.json").read_text())
     check("Section 4.2 share of targets with double counting", der["share_duplication"], 0.283, tol=0.002)
     check("Section 4.2 aggregate underestimation", der["aggregate_underestimation"] - 1, 0.024, tol=0.05)

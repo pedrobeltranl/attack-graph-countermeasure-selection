@@ -42,10 +42,14 @@ def table(pairs, levels):
         d = b - a
         w, l = int(np.sum(d > TIE)), int(np.sum(d < -TIE))
         p = 1.0 if w + l == 0 else float(wilcoxon(b, a, alternative="greater").pvalue)
-        rel = float(np.mean((a - b) / b))
+        # Table 9 reports the relative difference of the mean compromise (ratio of
+        # means); the mean of per-instance relative differences, used by Table 8 and
+        # Figure 6(b), is kept as rel_per_instance
+        rel = float(a.mean() / b.mean() - 1.0)
         res[lv] = {"wins": w, "ties": len(a) - w - l, "losses": l, "p": p}
         rows.append({"level": lv, "ais": float(a.mean()), "ils": float(b.mean()),
-                     "abs": float((a - b).mean()), "rel": rel})
+                     "abs": float((a - b).mean()), "rel": rel,
+                     "rel_per_instance": float(np.mean((a - b) / b))})
     res = holm(res)
     for r in rows:
         r.update(res[r["level"]])

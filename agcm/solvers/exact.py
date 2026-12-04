@@ -173,8 +173,13 @@ def solve_certified(problem, d_max=30.0, n_tangents=192, time_limit=600.0):
 
         lb <= Risk* <= ub = Risk(x_milp)
 
-    d_max must be large enough that exp(-d_max) is negligible (distances are capped
-    there); 30 gives < 1e-13 per unit of target value. Prerequisites / exclusions are
+    Distances are capped at d_max, so a true distance d* > d_max (or an unreachable
+    target, d* = inf) enters the relaxation as d_max: setting d = min(d*, d_max) is
+    feasible because step lengths are >= 0, and exp(-min(d*, d_max)) <= exp(-d*) +
+    exp(-d_max). The solver's bound is therefore corrected by the additive term
+    V * exp(-d_max), with V the total target value, to make it a valid lower bound
+    ("lb"); "lb_milp" keeps the solver's raw bound. With d_max = 30 the term is
+    below 1e-13 per unit of target value. Prerequisites / exclusions are
     hard constraints, so the comparison is valid when the heuristics' penalties are
     large enough that violating never pays (see campaign.instances).
 
@@ -239,18 +244,21 @@ def solve_certified(problem, d_max=30.0, n_tangents=192, time_limit=600.0):
                integrality=integrality, bounds=Bounds(lbv, ubv),
                options={"time_limit": time_limit})
     dt = _time.perf_counter() - t0
-    out = {"x": None, "ub": None, "lb": None, "status": int(res.status),
+    out = {"x": None, "ub": None, "lb": None, "lb_milp": None, "status": int(res.status),
            "message": str(res.message), "mip_gap": None, "solve_time": dt}
+    cap_term = sum(v for _, v in targets) * math.exp(-d_max)   # truncation correction
     dual = getattr(res, "mip_dual_bound", None)
     if dual is not None and np.isfinite(dual):
-        out["lb"] = float(dual)
+        out["lb_milp"] = float(dual)
     if res.x is not None:
         x = [int(round(res.x[oX + k])) for k in range(nC)]
         if problem.evaluator.total_cost(x) <= problem.budget + 1e-6 and problem.violations(x) == (0, 0):
             out["x"] = x
             out["ub"] = problem.evaluator.risk(x)
-        if res.status == 0 and out["lb"] is None:
-            out["lb"] = float(res.fun)
+        if res.status == 0 and out["lb_milp"] is None:
+            out["lb_milp"] = float(res.fun)
+    if out["lb_milp"] is not None:
+        out["lb"] = max(0.0, out["lb_milp"] - cap_term)
     if out["ub"] is not None and out["lb"] is not None and out["ub"] > 0:
         out["mip_gap"] = max(0.0, (out["ub"] - out["lb"]) / out["ub"])
     return out
